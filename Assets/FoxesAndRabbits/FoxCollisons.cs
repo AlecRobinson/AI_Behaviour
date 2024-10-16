@@ -7,11 +7,18 @@ public class FoxCollisons : MonoBehaviour
 {
     public List<Collider> rabbitsFound = new List<Collider>(); 
 
-    public void OnCollisionEnter(Collision collision)
+    public void OnTriggerEnter(Collider other)
     {
-        if(collision.gameObject.tag == "Rabbit")
+        if(other.gameObject.tag == "Rabbit")
         {
-            rabbitsFound.Add(collision.collider);
+            rabbitsFound.Add(other);
+        }
+    }
+    public void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag == "Rabbit")
+        {
+            rabbitsFound.Remove(other);
         }
     }
 }

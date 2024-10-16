@@ -21,28 +21,6 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   child: {fileID: 8347384593745100206}
---- !u!114 &-6485614750031404583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e8e6d374e7871249b2ef0cf449e16bd, type: 3}
-  m_Name: AISight
-  m_EditorClassIdentifier: 
-  state: 0
-  started: 0
-  guid: 593d87d238f08bb41bc994aa152bd55c
-  position: {x: 373.9999, y: 95.99999}
-  blackboard:
-    moveToPosition: {x: 0, y: 0, z: 0}
-  description: 
-  drawGizmos: 0
-  player: {fileID: 8125950699294381730, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
-  FOV: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,9 +42,30 @@ MonoBehaviour:
   - {fileID: 4771272930512419497}
   - {fileID: 8195875106438150966}
   - {fileID: 8347384593745100206}
-  - {fileID: -6485614750031404583}
+  - {fileID: 4187659411539257980}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &4187659411539257980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8e6d374e7871249b2ef0cf449e16bd, type: 3}
+  m_Name: AISight
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 0bf4bfd13fca45242afe54f35e907ae9
+  position: {x: 148.69923, y: 163.65698}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+  description: 
+  drawGizmos: 1
+  FOV: 90
 --- !u!114 &4771272930512419497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,9 +108,8 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   children:
-  - {fileID: 8195875106438150966}
+  - {fileID: 4187659411539257980}
   - {fileID: 8599539741052686098}
-  - {fileID: 4771272930512419497}
 --- !u!114 &8195875106438150966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,12 +170,12 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 08274211448d1314d8881de7d1bf5e3c
-  position: {x: 149, y: 294.58652}
+  position: {x: 301.94998, y: 162.9}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
   drawGizmos: 0
-  speed: 5
+  speed: 2
   stoppingDistance: 0.1
   updateRotation: 1
   acceleration: 40
