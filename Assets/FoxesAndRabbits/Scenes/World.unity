@@ -38,6 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -478,7 +479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2469683181776994988, guid: 2d1f43dad2c4f6e488ad207ab3edf765, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.493
+      value: 3.06
       objectReference: {fileID: 0}
     - target: {fileID: 2469683181776994988, guid: 2d1f43dad2c4f6e488ad207ab3edf765, type: 3}
       propertyPath: m_LocalPosition.z
@@ -530,6 +531,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3039982460856832748, guid: 2d1f43dad2c4f6e488ad207ab3edf765, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4459170910000811806}
+    - targetCorrespondingSourceObject: {fileID: 3039982460856832748, guid: 2d1f43dad2c4f6e488ad207ab3edf765, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4459170910000811811}
   m_SourcePrefab: {fileID: 100100000, guid: 2d1f43dad2c4f6e488ad207ab3edf765, type: 3}
 --- !u!1 &4459170910000811800 stripped
 GameObject:
@@ -571,6 +575,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tree: {fileID: 11400000, guid: 5f35dafcd64008a45bca99d3986bc31c, type: 2}
+--- !u!54 &4459170910000811811
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4459170910000811800}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1001 &5315888650928460552
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -593,7 +624,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8809446447885757389, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 4.1
       objectReference: {fileID: 0}
     - target: {fileID: 8809446447885757389, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
       propertyPath: m_LocalPosition.z
@@ -626,6 +657,10 @@ PrefabInstance:
     - target: {fileID: 8809446447885757389, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9120284924091261679, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
+      propertyPath: m_Radius
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9120284924091261679, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
       propertyPath: m_IsTrigger
