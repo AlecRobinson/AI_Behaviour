@@ -15,7 +15,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: c413ecc2689e3ef44a4557424fcaf82c
-  position: {x: 74, y: 306}
+  position: {x: 75, y: 325}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
@@ -63,7 +63,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ea3e01174ce4fdb4b9c5d0d2316a6e70
-  position: {x: 377, y: 306}
+  position: {x: 400, y: 324}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
@@ -111,7 +111,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: d20a112593895a740b3d39a12d3649d3
-  position: {x: -76, y: 306}
+  position: {x: -75, y: 325}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
@@ -131,7 +131,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 30bdf0e142f0f0e48b06427942c25321
-  position: {x: 302, y: 180}
+  position: {x: 326, y: 198}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
@@ -181,7 +181,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: bac4e5997793abd40b4261c95da5282d
-  position: {x: -1, y: 180}
+  position: {x: 0, y: 199}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
@@ -246,7 +246,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 011ecb6a4a219e04d9c36c649bc81156
-  position: {x: 227, y: 306}
+  position: {x: 250, y: 325}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
