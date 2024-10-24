@@ -18,7 +18,7 @@ public class IsBush : ActionNode
 
     protected override State OnUpdate()
     {
-        Vector3[] bushFound = context.agent.GetComponentInChildren<CollisionsBush>().bushFound.ToArray();
+        Vector3[] bushFound = context.agent.GetComponentInChildren<Collisions>().bushFound.ToArray();
         if (bushFound.Length != 0)
         {
             int randBush = Random.Range(0, (bushFound.Length - 1));

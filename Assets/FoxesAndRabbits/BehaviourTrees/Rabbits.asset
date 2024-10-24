@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8087754292738344143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00319b4b40620e444b83e08c51c1432c, type: 3}
+  m_Name: RunFromFox
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 7f0d2755e475bcb4d9ff0975a91d2840
+  position: {x: -412, y: 325}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+  description: 
+  drawGizmos: 0
+  bestDist: 0
+  closestFox: 0
+--- !u!114 &-4710782907587406272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
+  m_Name: MoveToPosition
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: db5068433410c7a44a3e6dabcbf27d2e
+  position: {x: -255, y: 326}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+  description: 
+  drawGizmos: 0
+  speed: 5
+  stoppingDistance: 0.1
+  updateRotation: 1
+  acceleration: 40
+  tolerance: 1
 --- !u!114 &-4391600404533732979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94,6 +141,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   children:
+  - {fileID: 5037970851774979906}
   - {fileID: 2874587385672683438}
   - {fileID: -411508513760185490}
 --- !u!114 &-521338251535826185
@@ -164,6 +212,9 @@ MonoBehaviour:
   - {fileID: -4391600404533732979}
   - {fileID: -747241408522059773}
   - {fileID: 5037970851774979906}
+  - {fileID: 5858447174862609539}
+  - {fileID: -8087754292738344143}
+  - {fileID: -4710782907587406272}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &2874587385672683438
@@ -225,12 +276,35 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: fdecc4ee455b7304caf2ecc258e7a03b
-  position: {x: -302, y: 180}
+  position: {x: -380, y: 196}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
   description: 
   drawGizmos: 0
-  children: []
+  children:
+  - {fileID: 5858447174862609539}
+  - {fileID: -8087754292738344143}
+  - {fileID: -4710782907587406272}
+--- !u!114 &5858447174862609539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 544092e910e098d4598d8cb7fdca45a1, type: 3}
+  m_Name: IsFox
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: dc57109167f22bb499a3ee2c9ea4ebcc
+  position: {x: -573, y: 326}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+  description: 
+  drawGizmos: 0
 --- !u!114 &6081758015278388229
 MonoBehaviour:
   m_ObjectHideFlags: 0
