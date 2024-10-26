@@ -5,7 +5,7 @@ using UnityEngine;
 public class Collisions : MonoBehaviour
 {
     public List<Vector3> bushFound = new List<Vector3>();
-    public List<Vector3> foxFound = new List<Vector3>();
+    public List<Collider> foxFound = new List<Collider>();
 
     public void OnTriggerEnter(Collider other)
     {
@@ -15,9 +15,10 @@ public class Collisions : MonoBehaviour
         }
         if (other.gameObject.tag == "Fox")
         {
-            foxFound.Add(other.transform.position);
+            foxFound.Add(other);
         }
     }
+
     public void OnTriggerExit(Collider other)
     {
         if (other.gameObject.tag == "Bush")
@@ -26,7 +27,7 @@ public class Collisions : MonoBehaviour
         }
         if (other.gameObject.tag == "Fox")
         {
-            foxFound.Add(other.transform.position);
+            foxFound.Remove(other);
         }
     }
 }

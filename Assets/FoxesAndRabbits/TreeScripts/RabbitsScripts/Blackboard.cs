@@ -10,5 +10,14 @@ namespace TheKiwiCoder {
     [System.Serializable]
     public class Blackboard {
         public Vector3 moveToPosition;
+
+        public float rabbitSpeed;
+
+        public bool hungry;
+        public int hungryCounter;
+        public bool repoduce;
+        public int repoduceCounter;
+        public bool tired;
+        public int tiredCounter;
     }
 }

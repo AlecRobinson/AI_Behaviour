@@ -1,0 +1,575 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8550000808661532348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a5134d9de14153468b48928d3e7359a, type: 3}
+  m_Name: Wait
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 51e67b93a743610499f7a7d6da197ea3
+  position: {x: 547.99994, y: 445.3351}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  duration: 1
+--- !u!114 &-8511932878615617923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced6dbe12a82d974fb802f523c6a935f, type: 3}
+  m_Name: IsHungry
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 48587fb7e9ca7ea43893383589e00c07
+  position: {x: -402.7015, y: 444.9999}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+--- !u!114 &-8177459160618303314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 163c147d123e4a945b688eddc64e3ea5, type: 3}
+  m_Name: RootNode
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 8b0983192c7332749826bb8474571d15
+  position: {x: -74.99993, y: -151.40294}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  child: {fileID: -2745155649213523826}
+--- !u!114 &-5150184339820675911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
+  m_Name: MoveToPosition
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 9e99f404ec4fbc145bc654578febc372
+  position: {x: -236.99997, y: 571.00006}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  speed: 5
+  stoppingDistance: 0.1
+  updateRotation: 1
+  acceleration: 40
+  tolerance: 5
+--- !u!114 &-3973352465696676359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: fceb52dd12033a949be4a70fddf5ba78
+  position: {x: -343.67587, y: 303}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -8511932878615617923}
+  - {fileID: 5680288357066638119}
+--- !u!114 &-3756801742851907868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b3d17d0e09eb2a4e9c2981b2fe7bfff, type: 3}
+  m_Name: IsBush
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 51809d72b288b2b48a049cd74022cdb6
+  position: {x: -387, y: 571.00006}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+--- !u!114 &-2745155649213523826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb5496e8cd973748a10b3e3ef436ebd, type: 3}
+  m_Name: Repeat
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 41a13cfd0e10ce542b1999ee8993c966
+  position: {x: -74.99993, y: -54.40294}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  child: {fileID: 6152004690662626605}
+  restartOnSuccess: 1
+  restartOnFailure: 0
+--- !u!114 &-1959126096438553489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
+  m_Name: MoveToPosition
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 10829cc8f01f0e247809d9505f070c4d
+  position: {x: -588.28375, y: 444.9999}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  speed: 5
+  stoppingDistance: 0.1
+  updateRotation: 1
+  acceleration: 40
+  tolerance: 1
+--- !u!114 &-1533348131525377984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bd7d2884deb28344b556faf09da8dab, type: 3}
+  m_Name: RabbitWander
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: c8a8f95d510f2444fb78065a6a48fe97
+  position: {x: 247.99997, y: 445.3351}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  maxVal: {x: 0, y: 0}
+  minVal: {x: 0, y: 0}
+--- !u!114 &-1401081213131824992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83109667e2241a645a1df8817ec893a6, type: 3}
+  m_Name: CheckLevels
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 2f265b7d82aa8f74fa9fefb9a062a5ba
+  position: {x: -168.99995, y: 172}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d285eb63c2cdd74180de7cfceaa96ad, type: 3}
+  m_Name: Rabbit
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: -8177459160618303314}
+  treeState: 0
+  nodes:
+  - {fileID: -8177459160618303314}
+  - {fileID: -2745155649213523826}
+  - {fileID: 2963850013864822381}
+  - {fileID: 3716872347014719319}
+  - {fileID: 6796995190928775075}
+  - {fileID: -1533348131525377984}
+  - {fileID: 7220988269062705411}
+  - {fileID: 2605204995620664908}
+  - {fileID: -1959126096438553489}
+  - {fileID: -8550000808661532348}
+  - {fileID: -1401081213131824992}
+  - {fileID: 6152004690662626605}
+  - {fileID: -3973352465696676359}
+  - {fileID: -8511932878615617923}
+  - {fileID: 5680288357066638119}
+  - {fileID: -3756801742851907868}
+  - {fileID: -5150184339820675911}
+  - {fileID: 1087319413929988928}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+--- !u!114 &1087319413929988928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 903ac967b5f773047bc6fe3e93723adb, type: 3}
+  m_Name: Eat
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 9db57b80da5d3fc4da94a8cfbc441ed1
+  position: {x: -87.00007, y: 571.00006}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+--- !u!114 &2605204995620664908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00319b4b40620e444b83e08c51c1432c, type: 3}
+  m_Name: RunFromFox
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 548a77e9e53452e42b3bbb16abe23ad2
+  position: {x: -738.28375, y: 444.9999}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  bestDist: 0
+  closestFox: 0
+--- !u!114 &2963850013864822381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460be9e34c566ea45b9e282b1adcb028, type: 3}
+  m_Name: Selector
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: ed9786e51781e5f4482b80dfb3a69557
+  position: {x: 0, y: 172}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: 6796995190928775075}
+  - {fileID: -3973352465696676359}
+  - {fileID: 3716872347014719319}
+--- !u!114 &3716872347014719319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 7e379ef7db1a63b4d8023e5003e68015
+  position: {x: 296, y: 303.33514}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -1533348131525377984}
+  - {fileID: 7220988269062705411}
+  - {fileID: -8550000808661532348}
+--- !u!114 &5680288357066638119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 2694722cf67edb4468d630d3d86d3832
+  position: {x: -253.00002, y: 444.99997}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -3756801742851907868}
+  - {fileID: -5150184339820675911}
+  - {fileID: 1087319413929988928}
+--- !u!114 &6152004690662626605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 9438b92384bea3d48a39ce496322778e
+  position: {x: -74.99993, y: 33.597027}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -1401081213131824992}
+  - {fileID: 2963850013864822381}
+--- !u!114 &6796995190928775075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 1aac7013011ab024ca26ad6ded8db813
+  position: {x: -652.28375, y: 302.99994}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: 2605204995620664908}
+  - {fileID: -1959126096438553489}
+--- !u!114 &7220988269062705411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
+  m_Name: MoveToPosition
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 79edfee71635118459fc6433be611076
+  position: {x: 397.99997, y: 445.3351}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  speed: 5
+  stoppingDistance: 0.1
+  updateRotation: 1
+  acceleration: 40
+  tolerance: 1

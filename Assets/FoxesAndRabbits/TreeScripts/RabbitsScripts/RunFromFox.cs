@@ -22,24 +22,25 @@ public class RunFromFox : ActionNode
 
     protected override State OnUpdate()
     {
-        Vector3[] foxFound = context.agent.GetComponentInChildren<Collisions>().foxFound.ToArray();
+        Collider[] foxFound = context.agent.GetComponentInChildren<Collisions>().foxFound.ToArray();
         if (foxFound.Length != 0)
         {
             for (int i = 0; i < foxFound.Length; i++)
             {
-                float dist = (float)Math.Sqrt(Math.Pow((foxFound[i].x - context.agent.transform.position.x), 2) + Math.Pow((foxFound[i].y - context.agent.transform.position.y), 2));
+                float dist = (float)Math.Sqrt(Math.Pow((foxFound[i].transform.position.x - context.agent.transform.position.x), 2) + Math.Pow((foxFound[i].transform.position.y - context.agent.transform.position.y), 2));
                 if (dist < bestDist)
                 {
                     bestDist = dist;
                     closestFox = i;
                 }
             }
-            
-            
-            blackboard.moveToPosition.x = -(foxFound[closestFox].x + 1);
-            blackboard.moveToPosition.z = -(foxFound[closestFox].z + 1);
+
+            blackboard.rabbitSpeed = 7;
+            blackboard.moveToPosition.x = (foxFound[closestFox].transform.position.x + (context.agent.transform.position.x * 2));
+            blackboard.moveToPosition.z = (foxFound[closestFox].transform.position.z + (context.agent.transform.position.z * 2));
             return State.Success;
         }
+        blackboard.rabbitSpeed = 3.5f;
         return State.Failure;
     }
 }

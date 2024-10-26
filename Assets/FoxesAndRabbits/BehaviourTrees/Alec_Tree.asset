@@ -18,6 +18,13 @@ MonoBehaviour:
   position: {x: 149, y: -150}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 0
   child: {fileID: 8347384593745100206}
@@ -44,6 +51,13 @@ MonoBehaviour:
   - {fileID: 1989008865514113792}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
 --- !u!114 &1989008865514113792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,6 +76,13 @@ MonoBehaviour:
   position: {x: 299, y: 171.99998}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 0
   duration: 1
@@ -83,6 +104,13 @@ MonoBehaviour:
   position: {x: -1.0000916, y: 172.07939}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 1
   FOV: 90
@@ -104,6 +132,13 @@ MonoBehaviour:
   position: {x: 149, y: 40}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 0
   children:
@@ -128,6 +163,13 @@ MonoBehaviour:
   position: {x: 149, y: -57}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 0
   child: {fileID: 6324152932774399381}
@@ -151,6 +193,13 @@ MonoBehaviour:
   position: {x: 149, y: 172.00002}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
   description: 
   drawGizmos: 0
   speed: 2
