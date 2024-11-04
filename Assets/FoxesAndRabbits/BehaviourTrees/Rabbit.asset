@@ -98,7 +98,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 9e99f404ec4fbc145bc654578febc372
-  position: {x: -236.99997, y: 571.00006}
+  position: {x: -87.00007, y: 571.00006}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -144,6 +144,7 @@ MonoBehaviour:
   drawGizmos: 0
   children:
   - {fileID: -8511932878615617923}
+  - {fileID: 7558182690333058156}
   - {fileID: 5680288357066638119}
 --- !u!114 &-3756801742851907868
 MonoBehaviour:
@@ -160,7 +161,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 51809d72b288b2b48a049cd74022cdb6
-  position: {x: -387, y: 571.00006}
+  position: {x: -236.99995, y: 571.00006}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -323,6 +324,7 @@ MonoBehaviour:
   - {fileID: -3756801742851907868}
   - {fileID: -5150184339820675911}
   - {fileID: 1087319413929988928}
+  - {fileID: 7558182690333058156}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -347,7 +349,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 9db57b80da5d3fc4da94a8cfbc441ed1
-  position: {x: -87.00007, y: 571.00006}
+  position: {x: 62.99993, y: 571.00006}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -465,7 +467,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 2694722cf67edb4468d630d3d86d3832
-  position: {x: -253.00002, y: 444.99997}
+  position: {x: -103.00001, y: 444.99997}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -573,3 +575,30 @@ MonoBehaviour:
   updateRotation: 1
   acceleration: 40
   tolerance: 1
+--- !u!114 &7558182690333058156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd1aa50b254ba740ae4e15379437d4a, type: 3}
+  m_Name: DeathHunger
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 63ce402f5bdb36c4a8fa972aec58218e
+  position: {x: -253.00012, y: 444.99997}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
