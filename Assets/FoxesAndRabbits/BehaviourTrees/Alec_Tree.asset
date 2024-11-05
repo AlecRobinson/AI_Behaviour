@@ -177,7 +177,7 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
-  duration: 1
+  duration: 0.1
 --- !u!114 &4187659411539257980
 MonoBehaviour:
   m_ObjectHideFlags: 0
