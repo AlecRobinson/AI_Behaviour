@@ -28,6 +28,95 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   child: {fileID: 8347384593745100206}
+--- !u!114 &-6275509763492014469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ef806658513f69498e943e660bb1e33, type: 3}
+  m_Name: SightTarget
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 884274dae643b304a95313f7948f0283
+  position: {x: -7, y: 259}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  targetTag: Rabbit
+  bestDist: 0
+  closestTag: 0
+--- !u!114 &-4534699976676324284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 5dd7c566a9398204499e57eaaf2a7546
+  position: {x: 158, y: 171}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: 1989008865514113792}
+--- !u!114 &-3873928977272639553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460be9e34c566ea45b9e282b1adcb028, type: 3}
+  m_Name: Selector
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 3acc609d9dee0774d8257943ad8e79a7
+  position: {x: 143, y: 47}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: 6324152932774399381}
+  - {fileID: -4534699976676324284}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49,6 +138,9 @@ MonoBehaviour:
   - {fileID: 8347384593745100206}
   - {fileID: 4187659411539257980}
   - {fileID: 1989008865514113792}
+  - {fileID: -6275509763492014469}
+  - {fileID: -4534699976676324284}
+  - {fileID: -3873928977272639553}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -73,7 +165,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 3845de60058337d4aba2b7f1afefc640
-  position: {x: 299, y: 171.99998}
+  position: {x: 162, y: 276}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -101,7 +193,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 0bf4bfd13fca45242afe54f35e907ae9
-  position: {x: -1.0000916, y: 172.07939}
+  position: {x: -192, y: 171}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -129,7 +221,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 28c9641fc45eb704d9a05831985e47d9
-  position: {x: 149, y: 40}
+  position: {x: -8, y: 155}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -142,9 +234,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   children:
-  - {fileID: 4187659411539257980}
-  - {fileID: 8599539741052686098}
-  - {fileID: 1989008865514113792}
+  - {fileID: -6275509763492014469}
 --- !u!114 &8347384593745100206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,7 +262,7 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
-  child: {fileID: 6324152932774399381}
+  child: {fileID: -3873928977272639553}
   restartOnSuccess: 1
   restartOnFailure: 0
 --- !u!114 &8599539741052686098
@@ -190,7 +280,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 08274211448d1314d8881de7d1bf5e3c
-  position: {x: 149, y: 172.00002}
+  position: {x: -240.23999, y: 241}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
