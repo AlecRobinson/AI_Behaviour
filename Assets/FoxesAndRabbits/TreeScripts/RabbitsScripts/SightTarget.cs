@@ -9,7 +9,9 @@ public class SightTarget : ActionNode
 {
     private NavMeshAgent agent;
     public string targetTag;
-    public float bestDist = 0;
+    public int lookDistance;
+
+    public float bestDist = 100;
     public int closestTag;
     private GameObject bestTarget;
 
@@ -30,7 +32,7 @@ public class SightTarget : ActionNode
             {
                 //float dist = (float)Math.Sqrt(Math.Pow((targets[i].transform.position.x - context.agent.transform.position.x), 2) + Math.Pow((targets[i].transform.position.y - context.agent.transform.position.y), 2));
                 float dist = Vector3.Distance(agent.transform.position, targets[i].transform.position);
-                if (dist > 15)
+                if (dist > lookDistance)
                 {
                     return State.Failure;
                 }

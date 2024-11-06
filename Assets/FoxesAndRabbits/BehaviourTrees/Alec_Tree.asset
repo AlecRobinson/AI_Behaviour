@@ -43,7 +43,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 884274dae643b304a95313f7948f0283
-  position: {x: -7, y: 259}
+  position: {x: -6, y: 259}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -56,6 +56,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   targetTag: Rabbit
+  lookDistance: 50
   bestDist: 0
   closestTag: 0
 --- !u!114 &-4534699976676324284

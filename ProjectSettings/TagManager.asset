@@ -7,6 +7,7 @@ TagManager:
   - Rabbit
   - Bush
   - Fox
+  - UICanvas
   layers:
   - Default
   - TransparentFX

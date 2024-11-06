@@ -14,7 +14,7 @@ public class RabbitWander : ActionNode
 
     protected override void OnStart()
     {
-        Debug.Log(context.agent);
+        //Debug.Log(context.agent);
         SphereCollider wanderArea = context.agent.transform.Find("WanderCollider").GetComponent<SphereCollider>();
         maxVal = Vector2.one * wanderArea.radius;
         minVal = Vector2.one * -wanderArea.radius;

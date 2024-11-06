@@ -6,12 +6,12 @@ using TheKiwiCoder;
 public class RegrowBerries : MonoBehaviour
 {
     public bool isBerries = false;
-    private int berryCounter = 0;
+    public int berryCounter = 0;
 
     void Update()
     {
         
-        if (berryCounter !> 600)
+        if (berryCounter < 6000)
         {
             berryCounter++;
         }
@@ -24,5 +24,10 @@ public class RegrowBerries : MonoBehaviour
         {
             gameObject.transform.GetChild(5).gameObject.SetActive(true);
         }
+        else 
+        {
+            gameObject.transform.GetChild(5).gameObject.SetActive(false);
+        }
+
     }
 }

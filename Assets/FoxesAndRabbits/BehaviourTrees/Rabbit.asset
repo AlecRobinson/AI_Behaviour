@@ -15,7 +15,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 51e67b93a743610499f7a7d6da197ea3
-  position: {x: 547.99994, y: 445.3351}
+  position: {x: 490.4781, y: 451.01184}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -98,7 +98,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 9e99f404ec4fbc145bc654578febc372
-  position: {x: -87.00007, y: 571.00006}
+  position: {x: -100.66666, y: 695.607}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -144,35 +144,7 @@ MonoBehaviour:
   drawGizmos: 0
   children:
   - {fileID: -8511932878615617923}
-  - {fileID: 7558182690333058156}
-  - {fileID: 5680288357066638119}
---- !u!114 &-3756801742851907868
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b3d17d0e09eb2a4e9c2981b2fe7bfff, type: 3}
-  m_Name: IsBush
-  m_EditorClassIdentifier: 
-  state: 0
-  started: 0
-  guid: 51809d72b288b2b48a049cd74022cdb6
-  position: {x: -395.7, y: 579.0501}
-  blackboard:
-    moveToPosition: {x: 0, y: 0, z: 0}
-    rabbitSpeed: 0
-    hungry: 0
-    hungryCounter: 0
-    repoduce: 0
-    repoduceCounter: 0
-    tired: 0
-    tiredCounter: 0
-  description: 
-  drawGizmos: 0
+  - {fileID: 6197523064648950660}
 --- !u!114 &-2745155649213523826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,7 +222,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: c8a8f95d510f2444fb78065a6a48fe97
-  position: {x: 247.99997, y: 445.3351}
+  position: {x: 181.86908, y: 446.20236}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -313,7 +285,6 @@ MonoBehaviour:
   - {fileID: 6796995190928775075}
   - {fileID: -1533348131525377984}
   - {fileID: 7220988269062705411}
-  - {fileID: 2605204995620664908}
   - {fileID: -1959126096438553489}
   - {fileID: -8550000808661532348}
   - {fileID: -1401081213131824992}
@@ -321,12 +292,12 @@ MonoBehaviour:
   - {fileID: -3973352465696676359}
   - {fileID: -8511932878615617923}
   - {fileID: 5680288357066638119}
-  - {fileID: -3756801742851907868}
   - {fileID: -5150184339820675911}
   - {fileID: 1087319413929988928}
   - {fileID: 7558182690333058156}
   - {fileID: 3832973433477404923}
   - {fileID: 7687827046916570962}
+  - {fileID: 6197523064648950660}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -351,7 +322,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 9db57b80da5d3fc4da94a8cfbc441ed1
-  position: {x: 62.99993, y: 571.00006}
+  position: {x: 56.54758, y: 696.4047}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -363,35 +334,7 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
---- !u!114 &2605204995620664908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00319b4b40620e444b83e08c51c1432c, type: 3}
-  m_Name: RunFromFox
-  m_EditorClassIdentifier: 
-  state: 0
-  started: 0
-  guid: 548a77e9e53452e42b3bbb16abe23ad2
-  position: {x: -903.6, y: 446.15005}
-  blackboard:
-    moveToPosition: {x: 0, y: 0, z: 0}
-    rabbitSpeed: 0
-    hungry: 0
-    hungryCounter: 0
-    repoduce: 0
-    repoduceCounter: 0
-    tired: 0
-    tiredCounter: 0
-  description: 
-  drawGizmos: 0
-  bestDist: 0
-  closestFox: 0
+  bestDist: 100
 --- !u!114 &2963850013864822381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -468,7 +411,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ce9a763fd4dfe274c967384c0ae77437
-  position: {x: -746.15, y: 450.40005}
+  position: {x: -748.40466, y: 450}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -481,6 +424,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   targetTag: Fox
+  lookDistance: 0
   bestDist: 0
   closestTag: 0
 --- !u!114 &5680288357066638119
@@ -498,7 +442,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 2694722cf67edb4468d630d3d86d3832
-  position: {x: -103.00001, y: 444.99997}
+  position: {x: -102, y: 578}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -544,6 +488,36 @@ MonoBehaviour:
   children:
   - {fileID: -1401081213131824992}
   - {fileID: 2963850013864822381}
+--- !u!114 &6197523064648950660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460be9e34c566ea45b9e282b1adcb028, type: 3}
+  m_Name: Selector
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 3ec7d0d74bb718c4497c104f9e2fbc28
+  position: {x: -238, y: 448}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: 7558182690333058156}
+  - {fileID: 5680288357066638119}
 --- !u!114 &6796995190928775075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,7 +563,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 79edfee71635118459fc6433be611076
-  position: {x: 397.99997, y: 445.3351}
+  position: {x: 331.86902, y: 449.80945}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -621,7 +595,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 63ce402f5bdb36c4a8fa972aec58218e
-  position: {x: -253.00012, y: 444.99997}
+  position: {x: -318, y: 583}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -633,6 +607,7 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
+  deathLog: {fileID: 0}
 --- !u!114 &7687827046916570962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -648,7 +623,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: d1f16901d3e4c7f4ca6cb2be8c72e224
-  position: {x: -240.14995, y: 572.55}
+  position: {x: -263.48807, y: 696.8094}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
@@ -661,5 +636,6 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   targetTag: Bush
+  lookDistance: 50
   bestDist: 0
   closestTag: 0
