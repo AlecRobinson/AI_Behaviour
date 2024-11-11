@@ -12,6 +12,7 @@ namespace TheKiwiCoder {
         public Vector3 moveToPosition;
 
         public float rabbitSpeed;
+        public GameObject closestFox;
 
         public bool hungry;
         public int hungryCounter;

@@ -4,6 +4,7 @@ using UnityEngine;
 using TheKiwiCoder;
 using System;
 using UnityEngine.AI;
+using Unity.VisualScripting;
 
 public class SightTarget : ActionNode
 {
@@ -45,35 +46,32 @@ public class SightTarget : ActionNode
             }
             if (bestTarget != null)
             {
-   
+                
                 if (targetTag == "Fox")
                 {
-                    Vector3 moveDir = agent.transform.position - targets[closestTag].transform.position;
-
-                    //transform.Translate(moveDir.normalized * speed * Time.deltaTime);
-
-                    blackboard.moveToPosition.x = (moveDir.normalized.x);
-                    blackboard.moveToPosition.z = (moveDir.normalized.z);
+                    blackboard.closestFox = bestTarget;
                     return State.Success;
                 }
                 else
                 {
                     agent.SetDestination(bestTarget.transform.position);
-
                     if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
                     {
                         return State.Success;
                     }
-
                     return State.Running;
-
-
-                    //blackboard.moveToPosition.x = (targets[closestTag].transform.position.x);
-                    //blackboard.moveToPosition.z = (targets[closestTag].transform.position.z);
-                    //return State.Success;
                 }
             }
         }
         return State.Failure;
+    }
+
+    private new void OnDrawGizmos()
+    {
+        if (bestTarget != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(agent.transform.position, bestTarget.transform.position);
+        }
     }
 }

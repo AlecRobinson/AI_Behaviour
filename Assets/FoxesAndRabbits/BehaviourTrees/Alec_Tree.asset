@@ -19,6 +19,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -47,6 +48,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -78,6 +80,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -107,6 +110,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -145,6 +149,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -170,6 +175,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -198,6 +204,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -226,6 +233,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -255,6 +263,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -285,6 +294,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0

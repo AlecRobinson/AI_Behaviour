@@ -19,6 +19,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -43,10 +44,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 48587fb7e9ca7ea43893383589e00c07
-  position: {x: -402.7015, y: 444.9999}
+  position: {x: -404.00006, y: 652}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -74,6 +76,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -83,7 +86,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   child: {fileID: -2745155649213523826}
---- !u!114 &-5150184339820675911
+--- !u!114 &-7515239690511988526
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -92,16 +95,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
-  m_Name: MoveToPosition
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
   m_EditorClassIdentifier: 
   state: 0
   started: 0
-  guid: 9e99f404ec4fbc145bc654578febc372
-  position: {x: -100.66666, y: 695.607}
+  guid: 585d179af4b10324882a6fb365716bd2
+  position: {x: -775.0001, y: 766}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -110,11 +114,41 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
-  speed: 5
-  stoppingDistance: 0.1
-  updateRotation: 1
-  acceleration: 40
-  tolerance: 5
+  children:
+  - {fileID: -5995256093753409563}
+  - {fileID: 1924954994098880428}
+--- !u!114 &-5995256093753409563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ef806658513f69498e943e660bb1e33, type: 3}
+  m_Name: SightTarget
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: ef7a981a85d267f4295698c6ec70cdd4
+  position: {x: -828.00006, y: 888.99994}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    closestFox: {fileID: 0}
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  targetTag: RabbitHole
+  lookDistance: 30
+  bestDist: 100
+  closestTag: 0
 --- !u!114 &-3973352465696676359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,10 +164,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: fceb52dd12033a949be4a70fddf5ba78
-  position: {x: -343.67587, y: 303}
+  position: {x: -345.00015, y: 510}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -164,6 +199,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -175,38 +211,6 @@ MonoBehaviour:
   child: {fileID: 6152004690662626605}
   restartOnSuccess: 1
   restartOnFailure: 0
---- !u!114 &-1959126096438553489
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4489e3e257543504c8fc9f891246af6c, type: 3}
-  m_Name: MoveToPosition
-  m_EditorClassIdentifier: 
-  state: 0
-  started: 0
-  guid: 10829cc8f01f0e247809d9505f070c4d
-  position: {x: -588.28375, y: 444.9999}
-  blackboard:
-    moveToPosition: {x: 0, y: 0, z: 0}
-    rabbitSpeed: 0
-    hungry: 0
-    hungryCounter: 0
-    repoduce: 0
-    repoduceCounter: 0
-    tired: 0
-    tiredCounter: 0
-  description: 
-  drawGizmos: 0
-  speed: 5
-  stoppingDistance: 0.1
-  updateRotation: 1
-  acceleration: 40
-  tolerance: 1
 --- !u!114 &-1533348131525377984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,6 +230,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -255,6 +260,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -285,22 +291,26 @@ MonoBehaviour:
   - {fileID: 6796995190928775075}
   - {fileID: -1533348131525377984}
   - {fileID: 7220988269062705411}
-  - {fileID: -1959126096438553489}
   - {fileID: -8550000808661532348}
   - {fileID: -1401081213131824992}
   - {fileID: 6152004690662626605}
   - {fileID: -3973352465696676359}
   - {fileID: -8511932878615617923}
   - {fileID: 5680288357066638119}
-  - {fileID: -5150184339820675911}
   - {fileID: 1087319413929988928}
   - {fileID: 7558182690333058156}
   - {fileID: 3832973433477404923}
   - {fileID: 7687827046916570962}
   - {fileID: 6197523064648950660}
+  - {fileID: -7515239690511988526}
+  - {fileID: -5995256093753409563}
+  - {fileID: 1924954994098880428}
+  - {fileID: 6525261249938946098}
+  - {fileID: 6413804330976750361}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -322,10 +332,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 9db57b80da5d3fc4da94a8cfbc441ed1
-  position: {x: 56.54758, y: 696.4047}
+  position: {x: 55.999954, y: 902.99994}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -335,6 +346,39 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   bestDist: 100
+--- !u!114 &1924954994098880428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e89d4b2e1e6ff94cb5736cc9d1a8ed7, type: 3}
+  m_Name: Hide
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: d1e77b37201ee7c4ba6e3a3db25cc4e0
+  position: {x: -678, y: 889}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    closestFox: {fileID: 0}
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  duration: 2
+  teleportPos: {x: 0, y: 0, z: 0}
+  holePos: {x: 0, y: 0, z: 0}
+  cTime: 0
+  startTime: 0
 --- !u!114 &2963850013864822381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,6 +398,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -363,6 +408,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   children:
+  - {fileID: 6796995190928775075}
   - {fileID: -3973352465696676359}
   - {fileID: 3716872347014719319}
 --- !u!114 &3716872347014719319
@@ -384,6 +430,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -411,10 +458,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ce9a763fd4dfe274c967384c0ae77437
-  position: {x: -748.40466, y: 450}
+  position: {x: -884.0001, y: 658}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -424,7 +472,7 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   targetTag: Fox
-  lookDistance: 0
+  lookDistance: 30
   bestDist: 0
   closestTag: 0
 --- !u!114 &5680288357066638119
@@ -442,10 +490,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 2694722cf67edb4468d630d3d86d3832
-  position: {x: -102, y: 578}
+  position: {x: -103.00015, y: 785}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -456,7 +505,6 @@ MonoBehaviour:
   drawGizmos: 0
   children:
   - {fileID: 7687827046916570962}
-  - {fileID: -5150184339820675911}
   - {fileID: 1087319413929988928}
 --- !u!114 &6152004690662626605
 MonoBehaviour:
@@ -477,6 +525,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -503,10 +552,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 3ec7d0d74bb718c4497c104f9e2fbc28
-  position: {x: -238, y: 448}
+  position: {x: -239.00009, y: 655}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -518,6 +568,67 @@ MonoBehaviour:
   children:
   - {fileID: 7558182690333058156}
   - {fileID: 5680288357066638119}
+--- !u!114 &6413804330976750361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460be9e34c566ea45b9e282b1adcb028, type: 3}
+  m_Name: Selector
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 1d2e7799b4cf3fb47ab8a089305aecca
+  position: {x: -723.0001, y: 655}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    closestFox: {fileID: 0}
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -7515239690511988526}
+  - {fileID: 6525261249938946098}
+--- !u!114 &6525261249938946098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00319b4b40620e444b83e08c51c1432c, type: 3}
+  m_Name: RunFromFox
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 4bcdb8c3616d90c458ad64e708569071
+  position: {x: -615, y: 766.00006}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    rabbitSpeed: 0
+    closestFox: {fileID: 0}
+    hungry: 0
+    hungryCounter: 0
+    repoduce: 0
+    repoduceCounter: 0
+    tired: 0
+    tiredCounter: 0
+  description: 
+  drawGizmos: 0
+  bestDist: 0
+  closestFox: 0
 --- !u!114 &6796995190928775075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -533,10 +644,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 1aac7013011ab024ca26ad6ded8db813
-  position: {x: -652.28375, y: 302.99994}
+  position: {x: -765.0001, y: 510}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -547,7 +659,7 @@ MonoBehaviour:
   drawGizmos: 0
   children:
   - {fileID: 3832973433477404923}
-  - {fileID: -1959126096438553489}
+  - {fileID: 6413804330976750361}
 --- !u!114 &7220988269062705411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,6 +679,7 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -595,10 +708,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 63ce402f5bdb36c4a8fa972aec58218e
-  position: {x: -318, y: 583}
+  position: {x: -319.00015, y: 790}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0
@@ -623,10 +737,11 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: d1f16901d3e4c7f4ca6cb2be8c72e224
-  position: {x: -263.48807, y: 696.8094}
+  position: {x: -264.0001, y: 903.99994}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0
+    closestFox: {fileID: 0}
     hungry: 0
     hungryCounter: 0
     repoduce: 0

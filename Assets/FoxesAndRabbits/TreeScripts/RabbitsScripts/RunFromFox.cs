@@ -13,8 +13,9 @@ public class RunFromFox : ActionNode
 
     protected override void OnStart()
     {
+        agent = context.gameObject.GetComponent<NavMeshAgent>();
         bestDist = 0;
-}
+    }
 
     protected override void OnStop()
     {
@@ -22,25 +23,15 @@ public class RunFromFox : ActionNode
 
     protected override State OnUpdate()
     {
-        Collider[] foxFound = context.agent.GetComponentInChildren<Collisions>().foxFound.ToArray();
-        if (foxFound.Length != 0)
-        {
-            for (int i = 0; i < foxFound.Length; i++)
-            {
-                float dist = (float)Math.Sqrt(Math.Pow((foxFound[i].transform.position.x - context.agent.transform.position.x), 2) + Math.Pow((foxFound[i].transform.position.y - context.agent.transform.position.y), 2));
-                if (dist < bestDist)
-                {
-                    bestDist = dist;
-                    closestFox = i;
-                }
-            }
+        Vector3 normDir = (blackboard.closestFox.transform.position - agent.transform.position).normalized;
+        normDir = Quaternion.AngleAxis(20, Vector3.up) * normDir;  //Adds a small angle so not to get stuck in corners
 
-            blackboard.rabbitSpeed = 7;
-            blackboard.moveToPosition.x = (foxFound[closestFox].transform.position.x + (context.agent.transform.position.x * 2));
-            blackboard.moveToPosition.z = (foxFound[closestFox].transform.position.z + (context.agent.transform.position.z * 2));
+        agent.SetDestination(agent.transform.position - (normDir * 5));
+
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
             return State.Success;
         }
-        blackboard.rabbitSpeed = 3.5f;
-        return State.Failure;
+        return State.Running;
     }
 }

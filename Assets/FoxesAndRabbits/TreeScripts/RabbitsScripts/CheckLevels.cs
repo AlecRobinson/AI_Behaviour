@@ -3,10 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
 using System.Timers;
+using UnityEngine.AI;
 
 public class CheckLevels : ActionNode
 {
+    private NavMeshAgent agent;
     protected override void OnStart() {
+        agent = context.gameObject.GetComponent<NavMeshAgent>();
+
         if (blackboard.hungryCounter >= 10)
         {
             blackboard.hungry = true;
@@ -19,6 +23,9 @@ public class CheckLevels : ActionNode
         {
             blackboard.tired = true;
         }
+
+        blackboard.rabbitSpeed = 3;
+        agent.speed = blackboard.rabbitSpeed;
     }
 
     protected override void OnStop() {
