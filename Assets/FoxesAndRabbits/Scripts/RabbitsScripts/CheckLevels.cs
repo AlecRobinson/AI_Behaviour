@@ -4,12 +4,17 @@ using UnityEngine;
 using TheKiwiCoder;
 using System.Timers;
 using UnityEngine.AI;
+using TMPro;
 
 public class CheckLevels : ActionNode
 {
     private NavMeshAgent agent;
+    public TextMeshProUGUI deathLog;
+
     protected override void OnStart() {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
+        GameObject canvas = GameObject.FindGameObjectWithTag("UICanvas");
+        deathLog = canvas.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
         if (blackboard.hungryCounter >= 10)
         {
@@ -35,6 +40,15 @@ public class CheckLevels : ActionNode
         blackboard.hungryCounter += 1;
         blackboard.repoduceCounter += 1;
         blackboard.tiredCounter += 1;
+
+        //Catch to stop rabbits living forever if being constantly chased but not caught.
+        if (blackboard.hungryCounter > 10000 || blackboard.repoduceCounter > 10000 || blackboard.tiredCounter > 10000)
+        {
+            deathLog.text += context.agent.name + " perished\n";
+            Destroy(context.agent.gameObject);
+            return State.Success;
+        }
+
         return State.Success;
     }
 }

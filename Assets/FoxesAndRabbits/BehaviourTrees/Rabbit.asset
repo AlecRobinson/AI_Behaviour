@@ -301,6 +301,7 @@ MonoBehaviour:
     tiredCounter: 0
   description: 
   drawGizmos: 0
+  deathLog: {fileID: 0}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,7 +412,7 @@ MonoBehaviour:
   drawGizmos: 0
   duration: 2
   teleportPos: {x: 0, y: 0, z: 0}
-  holePos: {x: 0, y: 0, z: 0}
+  tolerance: 0
   cTime: 0
   startTime: 0
 --- !u!114 &2963850013864822381
@@ -429,7 +430,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ed9786e51781e5f4482b80dfb3a69557
-  position: {x: 0, y: 172}
+  position: {x: -16.285793, y: 170.1905}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     rabbitSpeed: 0

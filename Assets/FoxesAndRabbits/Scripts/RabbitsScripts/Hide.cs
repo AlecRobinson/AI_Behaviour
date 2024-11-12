@@ -10,7 +10,9 @@ public class Hide : ActionNode
     private NavMeshAgent agent;
     public float duration = 2;
     public Vector3 teleportPos;
-    public Vector3 holePos;
+    private int holeIndex;
+    private int teleportHole;
+    public float tolerance;
 
     public float cTime;
     public float startTime;
@@ -18,9 +20,6 @@ public class Hide : ActionNode
     protected override void OnStart() {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
         startTime = Time.time;
-        teleportPos = new Vector3 (-160, 0, 0);
-        holePos = agent.transform.position;
-        agent.transform.position = teleportPos;
     }
 
     protected override void OnStop() {
@@ -29,14 +28,34 @@ public class Hide : ActionNode
 
     protected override State OnUpdate() {
 
-        cTime = Time.time;
+        //cTime = Time.time;
 
-        if (Time.time - startTime > duration)
-        {
+        //if (Time.time - startTime > duration)
+        //{
             Debug.Log("correct");
-            agent.transform.position = holePos;
+            GameObject[] targets = GameObject.FindGameObjectsWithTag("RabbitHole");
+            if (targets != null)
+            {
+                for (int i = 0; i < targets.Length; i++)
+                {
+                    if (agent.transform.position.x < targets[i].transform.position.x - tolerance &&
+                        agent.transform.position.y < targets[i].transform.position.y - tolerance &&
+                        agent.transform.position.x > targets[i].transform.position.x + tolerance && 
+                        agent.transform.position.y > targets[i].transform.position.y + tolerance)
+                    {
+                        holeIndex = i;
+                    }
+                }
+                do
+                {
+                    teleportHole = Random.Range(0, targets.Length);
+                }
+                while (teleportHole != holeIndex);          //Not same hole
+
+            }
+            agent.transform.position = targets[teleportHole].transform.position;
             return State.Success;
-        }
-        return State.Running;
+        //}
+        //return State.Running;
     }
 }
