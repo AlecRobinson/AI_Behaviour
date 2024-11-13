@@ -9,8 +9,8 @@ public class DeathHunger : ActionNode
     public TextMeshProUGUI deathLog;
 
     protected override void OnStart() {
-        GameObject canvas = GameObject.FindGameObjectWithTag("UICanvas");
-        deathLog = canvas.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
+        deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
     }
 
     protected override void OnStop() {

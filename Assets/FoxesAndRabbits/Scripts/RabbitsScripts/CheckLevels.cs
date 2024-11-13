@@ -13,8 +13,8 @@ public class CheckLevels : ActionNode
 
     protected override void OnStart() {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
-        GameObject canvas = GameObject.FindGameObjectWithTag("UICanvas");
-        deathLog = canvas.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
+        deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
         if (blackboard.hungryCounter >= 10)
         {
