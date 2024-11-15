@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class FoxCollisons : MonoBehaviour
+public class FoxSight : MonoBehaviour
 {
     public List<Collider> rabbitsFound = new List<Collider>(); 
 

@@ -22,7 +22,7 @@ public class AISight : ActionNode
 
     protected override State OnUpdate()
     {
-        Collider[] rabbitsFound = context.agent.GetComponentInChildren<FoxCollisons>().rabbitsFound.ToArray();
+        Collider[] rabbitsFound = context.agent.GetComponentInChildren<FoxSight>().rabbitsFound.ToArray();
         if(rabbitsFound.Length != 0)
         {
             Debug.Log("1");
