@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TheKiwiCoder;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,7 +35,23 @@ public class UserInterface : MonoBehaviour
         foxCounter.text = "Foxes Left : " + foxes.Length;
 
         GameObject[] rabbits = GameObject.FindGameObjectsWithTag("Rabbit");
-        rabbitCounter.text = "Rabbits Left : " + rabbits.Length;
+
+        int maleRabbits = 0;
+        int femaleRabbits = 0;
+
+        for (int i = 0; i < rabbits.Length; i++)
+        {
+            if (rabbits[i].gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender == "Male")
+            {
+                maleRabbits++;
+            }
+            else
+            {
+                femaleRabbits++;
+            }
+        }
+        rabbitCounter.text = "Male Rabbits: " + maleRabbits + " Female Rabbits: " + femaleRabbits;
+
     }
 
     public void TimeSliderUpdate(Slider slider)

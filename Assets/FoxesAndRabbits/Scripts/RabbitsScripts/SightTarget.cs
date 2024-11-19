@@ -31,7 +31,6 @@ public class SightTarget : ActionNode
         {
             for (int i = 0; i < targets.Length; i++)
             {
-                //float dist = (float)Math.Sqrt(Math.Pow((targets[i].transform.position.x - context.agent.transform.position.x), 2) + Math.Pow((targets[i].transform.position.y - context.agent.transform.position.y), 2));
                 float dist = Vector3.Distance(agent.transform.position, targets[i].transform.position);
                 if (dist > lookDistance)
                 {

@@ -15,13 +15,18 @@ namespace TheKiwiCoder {
         //Genetics of rabbit
         public string rabbitGender;
         public float rabbitSpeed;
-        public int hungryCounter;
-        public int repoduceCounter;
-        public int tiredCounter;
+        public int hungryGene;
+        public int repoduceGene;
+        public int tiredGene;
 
         //Toggles for rabbit behaviour
         public bool hungry;
         public bool repoduce;
         public bool tired;
+        public int hungryCounter;
+        public int repoduceCounter;
+        public int tiredCounter;
+
+        public bool atHole;
     }
 }

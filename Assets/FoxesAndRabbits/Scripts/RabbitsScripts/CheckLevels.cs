@@ -16,15 +16,15 @@ public class CheckLevels : ActionNode
         GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
         deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
-        if (blackboard.hungryCounter >= 10)
+        if (blackboard.hungryCounter >= blackboard.hungryGene)
         {
             blackboard.hungry = true;
         }
-        if (blackboard.repoduceCounter >= 50)
+        if (blackboard.repoduceCounter >= blackboard.repoduceGene)
         {
             blackboard.repoduce = true;
         }
-        if (blackboard.tiredCounter >= 30)
+        if (blackboard.tiredCounter >= blackboard.tiredGene)
         {
             blackboard.tired = true;
         }

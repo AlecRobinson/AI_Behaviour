@@ -6,16 +6,19 @@ using UnityEngine;
 public class Hole : MonoBehaviour
 {
 
-    BehaviourTreeRunner i;
-    // Start is called before the first frame update
-    void Start()
+    public void OnTriggerEnter(Collider other)
     {
-        //i.tree.blackboard.   example
+        if (other.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>() != null)
+        {
+            other.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>().tree.blackboard.atHole = true;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnTriggerExit(Collider other)
     {
-        
+        if (other.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>() != null)
+        {
+            other.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>().tree.blackboard.atHole = false;
+        }
     }
 }

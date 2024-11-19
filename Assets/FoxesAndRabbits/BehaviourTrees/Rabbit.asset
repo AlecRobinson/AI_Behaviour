@@ -27,6 +27,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   duration: 1
@@ -57,6 +58,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
 --- !u!114 &-8177459160618303314
@@ -86,6 +88,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   child: {fileID: -2745155649213523826}
@@ -116,6 +119,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -148,6 +152,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   targetTag: RabbitHole
@@ -181,6 +186,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   targetTag: Rabbit
@@ -214,6 +220,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -246,6 +253,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   child: {fileID: 6152004690662626605}
@@ -278,6 +286,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   maxVal: {x: 0, y: 0}
@@ -309,6 +318,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   deathLog: {fileID: 0}
@@ -353,17 +363,19 @@ MonoBehaviour:
   - {fileID: 8035258075999689130}
   - {fileID: 4565759083703643254}
   - {fileID: -5778470813172330479}
+  - {fileID: 2477021709464979949}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
-    rabbitGender: 
-    rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    rabbitGender: Male
+    rabbitSpeed: 3
+    hungryCounter: 8
+    repoduceCounter: 14
+    tiredCounter: 6
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
 --- !u!114 &1087319413929988928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -391,6 +403,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   bestDist: 100
@@ -421,6 +434,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   duration: 2
@@ -428,6 +442,38 @@ MonoBehaviour:
   tolerance: 0
   cTime: 0
   startTime: 0
+--- !u!114 &2477021709464979949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 290ae2afb68c1df44b7818f52f3f7a79, type: 3}
+  m_Name: Repoduce
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: d5074bf35bc2d7a4c8491df584f6347e
+  position: {x: -90.99992, y: 448.00003}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    closestFox: {fileID: 0}
+    rabbitGender: 
+    rabbitSpeed: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
+    hungry: 0
+    repoduce: 0
+    tired: 0
+    atHole: 0
+  description: 
+  drawGizmos: 0
+  otherGenderRabbits: []
+  spawningScript: {fileID: 0}
 --- !u!114 &2963850013864822381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,11 +501,11 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
-  - {fileID: 6796995190928775075}
-  - {fileID: -3973352465696676359}
+  - {fileID: 8035258075999689130}
   - {fileID: 3716872347014719319}
 --- !u!114 &3716872347014719319
 MonoBehaviour:
@@ -488,6 +534,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -521,6 +568,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   targetTag: Fox
@@ -554,6 +602,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
 --- !u!114 &5680288357066638119
@@ -583,6 +632,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -615,6 +665,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -647,6 +698,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -679,6 +731,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -711,6 +764,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   bestDist: 0
@@ -742,6 +796,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
@@ -762,7 +817,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 79edfee71635118459fc6433be611076
-  position: {x: 331.86902, y: 449.80945}
+  position: {x: 332, y: 451}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -774,6 +829,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   speed: 5
@@ -808,6 +864,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   deathLog: {fileID: 0}
@@ -838,6 +895,7 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   targetTag: Bush
@@ -871,8 +929,10 @@ MonoBehaviour:
     hungry: 0
     repoduce: 0
     tired: 0
+    atHole: 0
   description: 
   drawGizmos: 0
   children:
   - {fileID: 4565759083703643254}
   - {fileID: -5778470813172330479}
+  - {fileID: 2477021709464979949}
