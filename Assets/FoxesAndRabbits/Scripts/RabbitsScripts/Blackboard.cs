@@ -28,5 +28,6 @@ namespace TheKiwiCoder {
         public int tiredCounter;
 
         public bool atHole;
+        public bool generatingGenes = false; //Still a child rabbit
     }
 }

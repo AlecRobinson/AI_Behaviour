@@ -21,13 +21,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   duration: 1
@@ -52,13 +56,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
 --- !u!114 &-8177459160618303314
@@ -82,13 +90,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   child: {fileID: -2745155649213523826}
@@ -113,13 +125,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -146,13 +162,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   targetTag: RabbitHole
@@ -180,13 +200,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   targetTag: Rabbit
@@ -214,13 +238,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -247,13 +275,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   child: {fileID: 6152004690662626605}
@@ -280,13 +312,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   maxVal: {x: 0, y: 0}
@@ -312,13 +348,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   deathLog: {fileID: 0}
@@ -367,15 +407,19 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
-    rabbitGender: Male
-    rabbitSpeed: 3
-    hungryCounter: 8
-    repoduceCounter: 14
-    tiredCounter: 6
+    rabbitGender: Female
+    rabbitSpeed: 7
+    hungryGene: 16
+    repoduceGene: 24
+    tiredGene: 39
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
 --- !u!114 &1087319413929988928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,13 +441,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   bestDist: 100
@@ -428,13 +476,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   duration: 2
@@ -463,13 +515,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   otherGenderRabbits: []
@@ -495,13 +551,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -528,13 +588,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -562,13 +626,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   targetTag: Fox
@@ -596,13 +664,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
 --- !u!114 &5680288357066638119
@@ -626,13 +698,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -659,13 +735,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -692,13 +772,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -725,13 +809,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -758,13 +846,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   bestDist: 0
@@ -790,13 +882,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:
@@ -823,13 +919,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   speed: 5
@@ -858,16 +958,21 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   deathLog: {fileID: 0}
+  spawningScript: {fileID: 0}
 --- !u!114 &7687827046916570962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -889,13 +994,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   targetTag: Bush
@@ -923,13 +1032,17 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     rabbitGender: 
     rabbitSpeed: 0
-    hungryCounter: 0
-    repoduceCounter: 0
-    tiredCounter: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
     hungry: 0
     repoduce: 0
     tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
     atHole: 0
+    generatingGenes: 0
   description: 
   drawGizmos: 0
   children:

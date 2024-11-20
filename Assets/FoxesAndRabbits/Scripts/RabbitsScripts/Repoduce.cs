@@ -29,10 +29,13 @@ public class Repoduce : ActionNode
         {
             var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
             GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
+            newRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes = true;
             newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
             AssignNewGenes(newRabbit);
+            ResetingCouters(newRabbit);
             spawningScript.rabbits.Add(newRabbit);
 
+            newRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes = false;
             blackboard.repoduce = false;
             blackboard.repoduceCounter = 0;
 
@@ -46,7 +49,7 @@ public class Repoduce : ActionNode
     {
         var otherBlackboard = otherGenderRabbits[0].gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
         var newBlackboard = rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
-        int randNum = Random.Range(0, 3);
+        int randNum = Random.Range(0, 4);
 
         //Randomising one of its genes to create a random affect
         switch (randNum) 
@@ -201,5 +204,12 @@ public class Repoduce : ActionNode
         {
             rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender = "Male";
         }
+    }
+
+    private void ResetingCouters(GameObject rabbit)
+    {
+        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.hungryCounter = 0;
+        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.repoduceCounter = 0;
+        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.tiredCounter = 0;
     }
 }

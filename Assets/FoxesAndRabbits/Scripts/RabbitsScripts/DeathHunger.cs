@@ -3,14 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
 using TMPro;
+using UnityEngine.AI;
 
 public class DeathHunger : ActionNode
 {
+    private NavMeshAgent agent;
     public TextMeshProUGUI deathLog;
+    public SpawningStart spawningScript;
 
     protected override void OnStart() {
+        agent = context.gameObject.GetComponent<NavMeshAgent>();
         GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
         deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
     }
 
     protected override void OnStop() {
@@ -22,6 +27,7 @@ public class DeathHunger : ActionNode
             if(blackboard.hungryCounter > 15)
             {
                 deathLog.text += context.agent.name + " perished of hunger\n";
+                spawningScript.rabbits.Remove(agent.gameObject);
                 Destroy(context.agent.gameObject);
                 return State.Success;
             }

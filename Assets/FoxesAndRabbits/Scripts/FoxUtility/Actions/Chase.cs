@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TheKiwiCoder;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -57,13 +58,18 @@ public class Chase : UtilityAction
             Collider[] rabbitsFound = agent.GetComponentInChildren<FoxEat>().rabbitsFound.ToArray();
             if (rabbitsFound.Length != 0)
             {
-                //Not working currently
-                agent.GetComponentInChildren<FoxSight>().rabbitsFound.Clear();
-                agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear(); 
-                UnityEngine.Object.Destroy(rabbitsFound[0].gameObject);
-                agent.GetComponent<FoxUtilityRunner>().hungryness -= 5;
-                Debug.Log("Fox Eaten");
-                IsExecuting = false;
+                if (bestRabbit.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes == false //Issue here
+                    || rabbitsFound[0] != null)
+                {
+                    Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
+                    agent.GetComponentInChildren<FoxSight>().rabbitsFound.Clear();
+                    Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
+                    agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear();
+                    UnityEngine.Object.Destroy(rabbitsFound[0].gameObject);
+                    agent.GetComponent<FoxUtilityRunner>().hungryness -= 5;
+                    Debug.Log("Fox Eaten");
+                    IsExecuting = false;
+                }
             }
         }
     }
@@ -78,11 +84,14 @@ public class Chase : UtilityAction
         {
             for (int i = 0; i < rabbitsFound.Length; i++)
             {
-                float dist = Vector3.Distance(agent.transform.position, rabbitsFound[i].transform.position);
-                if (dist < bestDist)
+                if (rabbitsFound[i] != null)
                 {
-                    bestDist = dist;
-                    bestRabbit = rabbitsFound[i];
+                    float dist = Vector3.Distance(agent.transform.position, rabbitsFound[i].transform.position);
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        bestRabbit = rabbitsFound[i];
+                    }
                 }
             }
         }
