@@ -3,23 +3,42 @@ using System.Collections.Generic;
 using TheKiwiCoder;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.UI;
 
 public class UserInterface : MonoBehaviour
 {
-    public TextMeshProUGUI foxCounter;
-    public TextMeshProUGUI rabbitCounter;
+    public SpawningStart spawningStartScript;
+    public Camera gameCamera;
+    public GameObject defaultPos;
+
+    //MainMenu
+    public GameObject menuUI;
     public TMP_InputField rabbitInput;
     public TMP_InputField foxInput;
 
-    public GameObject menuUI;
+    //GameUI
     public GameObject GameUI;
-    public GameObject RabbitUI;
-    public GameObject FoxUI;
-
-    public SpawningStart spawningStartScript;
+    public TextMeshProUGUI foxCounter;
+    public TextMeshProUGUI rabbitCounter;
     public int numFox;
     public int numRabbit;
+
+    //FoxUI
+    public GameObject FoxUI;
+    public TextMeshProUGUI foxName;
+    public TextMeshProUGUI foxGender;
+    public TextMeshProUGUI foxAction;
+    public TextMeshProUGUI foxGenes;
+    private NavMeshAgent currentFox;
+
+    //RabbitUI
+    public GameObject RabbitUI;
+    public TextMeshProUGUI rabbitGender;
+    public TextMeshProUGUI rabbitName;
+    public TextMeshProUGUI rabbitGenes;
+    private NavMeshAgent currentRabbit;
+
 
     private void Start()
     {
@@ -52,7 +71,64 @@ public class UserInterface : MonoBehaviour
         }
         rabbitCounter.text = "Male Rabbits: " + maleRabbits + " Female Rabbits: " + femaleRabbits;
 
+
+        //FoxUI and RabbitUI
+        if (Input.GetMouseButtonDown(0))
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+            if (Physics.Raycast(ray, out hit))
+            {
+                if (hit.transform.CompareTag("Fox"))
+                {
+                    currentFox = hit.transform.gameObject.GetComponent<NavMeshAgent>();
+                    gameCamera.transform.position = hit.transform.GetChild(0).transform.position;
+                    FoxUIInfo(currentFox);
+                }
+                if (hit.transform.CompareTag("Rabbit"))
+                {
+                    currentRabbit = hit.transform.gameObject.GetComponent<NavMeshAgent>();
+                    gameCamera.transform.position = hit.transform.GetChild(0).transform.position;
+                    RabbitUIInfo(currentRabbit);
+                }
+            }
+        }
+        if(FoxUI.activeSelf == true)
+        {
+            FoxUIInfo(currentFox);
+        }
+        
+        if (RabbitUI.activeSelf == true)
+        {
+            RabbitUIInfo(currentRabbit);
+        }
     }
+
+    public void FoxUIInfo(NavMeshAgent agent)
+    {
+        GameUI.SetActive(false);
+        FoxUI.SetActive(true);
+        gameCamera.transform.position = agent.transform.GetChild(0).transform.position;
+        gameCamera.transform.rotation = agent.transform.GetChild(0).transform.rotation;
+        FoxUtilityRunner foxScript = agent.GetComponent<FoxUtilityRunner>();
+        foxAction.text = foxScript.actionName;
+        foxName.text = foxScript.name;
+        //foxGender.text = foxScript.gender;
+        foxGenes.text = "Hunger: " + foxScript.hungryness + "        Tiredness: " + foxScript.tiredness + "        Repoduction: " + foxScript.repoduce; 
+    }
+    public void RabbitUIInfo(NavMeshAgent agent)
+    {
+        GameUI.SetActive(false);
+        RabbitUI.SetActive(true);
+        gameCamera.transform.position = agent.transform.GetChild(0).transform.position;
+        gameCamera.transform.rotation = agent.transform.GetChild(0).transform.rotation;
+        var blackboard = agent.GetComponent<BehaviourTreeRunner>().tree.blackboard;
+        rabbitGender.text = blackboard.rabbitGender;
+        rabbitName.text = agent.name;
+        rabbitGenes.text = "Speed: " + blackboard.rabbitSpeed + "      Hunger: " + blackboard.hungryGene + "      Tiredness: " + blackboard.tiredGene + "      Repoduction: " + blackboard.repoduceGene;
+    }
+
+
 
     public void TimeSliderUpdate(Slider slider)
     {
@@ -75,7 +151,13 @@ public class UserInterface : MonoBehaviour
 
         menuUI.SetActive(false);
         GameUI.SetActive(true);
-        RabbitUI.SetActive(false);
-        FoxUI.SetActive(false);
+    }
+
+    public void ExitUI(GameObject ExitingUI)
+    {
+        ExitingUI.SetActive(false);
+        GameUI.SetActive(true);
+        gameCamera.transform.position = defaultPos.transform.position;
+        gameCamera.transform.rotation = defaultPos.transform.rotation;
     }
 }

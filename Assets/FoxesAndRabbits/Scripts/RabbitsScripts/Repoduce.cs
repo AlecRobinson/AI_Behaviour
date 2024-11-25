@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
 using UnityEngine.AI;
-using static UnityEngine.GraphicsBuffer;
 
 public class Repoduce : ActionNode
 {
@@ -29,13 +28,13 @@ public class Repoduce : ActionNode
         {
             var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
             GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
-            newRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes = true;
+            newRabbit.AddComponent<GeneratingGenes>();
             newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
             AssignNewGenes(newRabbit);
             ResetingCouters(newRabbit);
             spawningScript.rabbits.Add(newRabbit);
 
-            newRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes = false;
+            Destroy(newRabbit.GetComponent<GeneratingGenes>());
             blackboard.repoduce = false;
             blackboard.repoduceCounter = 0;
 

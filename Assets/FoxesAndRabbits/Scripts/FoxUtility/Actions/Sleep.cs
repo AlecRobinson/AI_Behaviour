@@ -21,7 +21,7 @@ public class Sleep : UtilityAction
         //Calculate discontempment with this actions values
         float discontempment = 0f;
 
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness + 10, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness + 2, 2));
+        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness - 10, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness + 2, 2));
         if(discontempment < 0)
         {
             discontempment = 0;
@@ -33,8 +33,6 @@ public class Sleep : UtilityAction
     {
         //Set values for after its slept
         Debug.Log("Start Sleeping");
-        agent.GetComponent<FoxUtilityRunner>().tiredness += 10;
-        agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
         IsExecuting = true;
     
     }
@@ -44,6 +42,8 @@ public class Sleep : UtilityAction
         sleepTimer -= Time.deltaTime;
         if (sleepTimer <= 0)
         {
+            agent.GetComponent<FoxUtilityRunner>().tiredness -= 10;
+            agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
             sleepTimer = sleepLength;
             IsExecuting = false;
             Debug.Log("Stop Sleeping");

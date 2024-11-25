@@ -20,6 +20,7 @@ public class FoxUtilityRunner : MonoBehaviour
     //Foxes individual values
     public int tiredness = 10;
     public int hungryness = 10;
+    public int repoduce = 20;
 
     void Start()
     {
@@ -29,6 +30,7 @@ public class FoxUtilityRunner : MonoBehaviour
         actions.Add(new Wander());
         actions.Add(new Sleep());
         actions.Add(new Chase());
+        actions.Add(new FoxRepoduce());
     }
 
 
@@ -81,12 +83,12 @@ public class FoxUtilityRunner : MonoBehaviour
                     lowestDiscontempment = discontempment;
                     bestActionChoice = currentAction;
                 }
-                else                            //If its not then stop action select new best action and start run that
-                {
-                    currentAction.IsExecuting = false;
-                    currentAction = bestActionChoice;
-                    bestActionChoice.Run(agent);
-                }
+                //else                            //If its not then stop action select new best action and start run that
+                //{
+                //    currentAction.IsExecuting = false;
+                //    currentAction = bestActionChoice;
+                //    bestActionChoice.Run(agent);
+                //}
             }
             else                        //If its not then stop action select new best action and start run that
             {

@@ -1,15 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using TheKiwiCoder;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
-using static UnityEngine.GraphicsBuffer;
 
 //Action to make fox wander
 public class Chase : UtilityAction
 {
+    public int hungryGene = 5;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
@@ -28,7 +27,7 @@ public class Chase : UtilityAction
         //Calculate discontempment with this actions values
         float discontempment = 0f;
 
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness - 5, 2));
+        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness + 6, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness - hungryGene, 2));
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -58,15 +57,14 @@ public class Chase : UtilityAction
             Collider[] rabbitsFound = agent.GetComponentInChildren<FoxEat>().rabbitsFound.ToArray();
             if (rabbitsFound.Length != 0)
             {
-                if (bestRabbit.gameObject.transform.parent.GetComponent<BehaviourTreeRunner>().tree.blackboard.generatingGenes == false //Issue here
-                    || rabbitsFound[0] != null)
+                if (!bestRabbit.gameObject.transform.parent.TryGetComponent<GeneratingGenes>(out GeneratingGenes script))   //Checking if rabbit is still generating
                 {
                     Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
                     agent.GetComponentInChildren<FoxSight>().rabbitsFound.Clear();
                     Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
                     agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear();
-                    UnityEngine.Object.Destroy(rabbitsFound[0].gameObject);
-                    agent.GetComponent<FoxUtilityRunner>().hungryness -= 5;
+                    UnityEngine.Object.Destroy(bestRabbit.gameObject);
+                    agent.GetComponent<FoxUtilityRunner>().hungryness -= hungryGene;
                     Debug.Log("Fox Eaten");
                     IsExecuting = false;
                 }

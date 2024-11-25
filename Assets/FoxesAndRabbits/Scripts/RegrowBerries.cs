@@ -11,7 +11,7 @@ public class RegrowBerries : MonoBehaviour
     void Update()
     {
         
-        if (berryCounter < 6000)
+        if (berryCounter < 2000)
         {
             berryCounter++;
         }

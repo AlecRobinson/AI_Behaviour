@@ -24,9 +24,9 @@ public class DeathHunger : ActionNode
     protected override State OnUpdate() {
         if (blackboard.hungry == true)
         {
-            if(blackboard.hungryCounter > 15)
+            if(blackboard.hungryCounter > blackboard.hungryGene + 30)
             {
-                deathLog.text += context.agent.name + " perished of hunger\n";
+                deathLog.text = context.agent.name + " perished of hunger";
                 spawningScript.rabbits.Remove(agent.gameObject);
                 Destroy(context.agent.gameObject);
                 return State.Success;
