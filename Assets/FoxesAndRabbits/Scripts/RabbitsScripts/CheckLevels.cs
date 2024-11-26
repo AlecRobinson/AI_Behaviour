@@ -16,6 +16,9 @@ public class CheckLevels : ActionNode
         GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
         deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
+        Debug.Log("Gender: " + blackboard.rabbitGender);
+
+        //Checks if the values of the counters equal the genes and toggling the bools
         if (blackboard.hungryCounter >= blackboard.hungryGene)
         {
             blackboard.hungry = true;
@@ -28,8 +31,6 @@ public class CheckLevels : ActionNode
         {
             blackboard.tired = true;
         }
-
-        blackboard.rabbitSpeed = 3;
         agent.speed = blackboard.rabbitSpeed;
     }
 
@@ -37,6 +38,7 @@ public class CheckLevels : ActionNode
     }
 
     protected override State OnUpdate() {
+        //Incrementing the counters
         blackboard.hungryCounter += 1;
         blackboard.repoduceCounter += 1;
         blackboard.tiredCounter += 1;

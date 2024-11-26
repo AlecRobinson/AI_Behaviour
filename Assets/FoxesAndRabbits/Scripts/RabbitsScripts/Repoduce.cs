@@ -3,17 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
 using UnityEngine.AI;
+using Unity.VisualScripting;
 
 public class Repoduce : ActionNode
 {
     private NavMeshAgent agent;
-    public List<Collider> otherGenderRabbits = new List<Collider>();
+    public GameObject otherRabbit;
     public SpawningStart spawningScript;
 
     protected override void OnStart()
     {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
-        otherGenderRabbits = agent.gameObject.GetComponentInChildren<Collisions>().rabbitFound;
+        agent.AddComponent<GeneratingGenes>();
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
     }
 
@@ -23,30 +24,40 @@ public class Repoduce : ActionNode
 
     protected override State OnUpdate()
     {
-        otherGenderRabbits = agent.gameObject.GetComponentInChildren<Collisions>().rabbitFound;
-        if (otherGenderRabbits.Count != 0)
+        GameObject[] rabbits = GameObject.FindGameObjectsWithTag("Rabbit");
+        if(rabbits.Length != 0)
         {
-            var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
-            GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
-            newRabbit.AddComponent<GeneratingGenes>();
-            newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
-            AssignNewGenes(newRabbit);
-            ResetingCouters(newRabbit);
-            spawningScript.rabbits.Add(newRabbit);
+            foreach(var rabbit in rabbits)
+            {
+                //if(blackboard.rabbitGender != rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender)
+                //{
+                    otherRabbit = rabbit;
+                    otherRabbit.gameObject.AddComponent<GeneratingGenes>();
+                    var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
+                    GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
+                    newRabbit.AddComponent<GeneratingGenes>();
+                    newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
+                    AssignNewGenes(newRabbit);
+                    ResetingCouters(newRabbit);
+                    spawningScript.rabbits.Add(newRabbit);
 
-            Destroy(newRabbit.GetComponent<GeneratingGenes>());
-            blackboard.repoduce = false;
-            blackboard.repoduceCounter = 0;
+                    Destroy(newRabbit.GetComponent<GeneratingGenes>());
+                    Destroy(agent.GetComponent<GeneratingGenes>());
+                    Destroy(otherRabbit.gameObject.GetComponent<GeneratingGenes>());
+                    blackboard.repoduce = false;
+                    blackboard.repoduceCounter = 0;
 
-            Debug.Log(context.agent + "Baby!!!!");
-            return State.Success;
+                    Debug.Log(context.agent + "Rabbit Baby!!!!");
+                    return State.Success;
+                //}
+            }
         }
         return State.Failure;
     }
 
     private void AssignNewGenes(GameObject rabbit)
     {
-        var otherBlackboard = otherGenderRabbits[0].gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
+        var otherBlackboard = otherRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
         var newBlackboard = rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
         int randNum = Random.Range(0, 4);
 
@@ -54,7 +65,7 @@ public class Repoduce : ActionNode
         switch (randNum) 
         { 
             case 0:
-                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.hungryGene = Random.Range(10, 20);
+                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.hungryGene = Random.Range(5, 10);
 
                 //Repoduction
                 if (blackboard.repoduceGene > otherBlackboard.repoduceGene)
@@ -85,7 +96,7 @@ public class Repoduce : ActionNode
                 }
                 break;
             case 1:
-                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.repoduceGene = Random.Range(5, 10);
+                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.repoduceGene = Random.Range(10, 15);
 
                 //Hunger
                 if (blackboard.hungryGene > otherBlackboard.hungryGene)
@@ -116,7 +127,7 @@ public class Repoduce : ActionNode
                 }
                 break;
             case 2:
-                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.tiredGene = Random.Range(5, 10);
+                rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.tiredGene = Random.Range(20, 30);
                 //Hunger
                 if (blackboard.hungryGene > otherBlackboard.hungryGene)
                 {
@@ -185,13 +196,16 @@ public class Repoduce : ActionNode
 
         for (int i = 0; i < spawningScript.rabbits.Count; i++)
         {
-            if(spawningScript.rabbits[i].gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender == "Male")
+            if(spawningScript.rabbits[i] != null)
             {
-                maleRabbits++;
-            }
-            else
-            {
-                femaleRabbits++;
+                if (spawningScript.rabbits[i].gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender == "Male")
+                {
+                    maleRabbits++;
+                }
+                else
+                {
+                    femaleRabbits++;
+                }
             }
         }
 

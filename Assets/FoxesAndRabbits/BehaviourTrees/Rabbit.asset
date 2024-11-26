@@ -178,7 +178,8 @@ MonoBehaviour:
   targetTag: RabbitHole
   lookDistance: 30
   bestDist: 100
-  closestTag: 0
+  FOV: 60
+  distanceOfDetection: 60
 --- !u!114 &-5778470813172330479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,7 +217,8 @@ MonoBehaviour:
   targetTag: Rabbit
   lookDistance: 50
   bestDist: 100
-  closestTag: 0
+  FOV: 60
+  distanceOfDetection: 60
 --- !u!114 &-3973352465696676359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,11 +409,11 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
-    rabbitGender: Male
-    rabbitSpeed: 6
-    hungryGene: 12
-    repoduceGene: 24
-    tiredGene: 33
+    rabbitGender: Female
+    rabbitSpeed: 3
+    hungryGene: 7
+    repoduceGene: 10
+    tiredGene: 28
     hungry: 0
     repoduce: 0
     tired: 0
@@ -489,11 +491,6 @@ MonoBehaviour:
     generatingGenes: 0
   description: 
   drawGizmos: 0
-  duration: 2
-  teleportPos: {x: 0, y: 0, z: 0}
-  tolerance: 0
-  cTime: 0
-  startTime: 0
 --- !u!114 &2477021709464979949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,7 +525,7 @@ MonoBehaviour:
     generatingGenes: 0
   description: 
   drawGizmos: 0
-  otherGenderRabbits: []
+  otherRabbit: {fileID: 0}
   spawningScript: {fileID: 0}
 --- !u!114 &2963850013864822381
 MonoBehaviour:
@@ -644,7 +641,8 @@ MonoBehaviour:
   targetTag: Fox
   lookDistance: 30
   bestDist: 0
-  closestTag: 0
+  FOV: 60
+  distanceOfDetection: 60
 --- !u!114 &4565759083703643254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,7 +860,6 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   bestDist: 0
-  closestFox: 0
 --- !u!114 &6796995190928775075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -934,7 +931,6 @@ MonoBehaviour:
     generatingGenes: 0
   description: 
   drawGizmos: 0
-  speed: 5
   stoppingDistance: 0.1
   updateRotation: 1
   acceleration: 40
@@ -1012,7 +1008,8 @@ MonoBehaviour:
   targetTag: Bush
   lookDistance: 50
   bestDist: 0
-  closestTag: 0
+  FOV: 60
+  distanceOfDetection: 60
 --- !u!114 &8035258075999689130
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -95,12 +95,26 @@ public class UserInterface : MonoBehaviour
         }
         if(FoxUI.activeSelf == true)
         {
-            FoxUIInfo(currentFox);
+            if (currentFox == null)
+            {
+                ExitUI(FoxUI);
+            }
+            else
+            {
+                FoxUIInfo(currentFox);
+            }
         }
         
         if (RabbitUI.activeSelf == true)
         {
-            RabbitUIInfo(currentRabbit);
+            if (currentRabbit == null)
+            {
+                ExitUI(RabbitUI);
+            }
+            else
+            {
+                RabbitUIInfo(currentRabbit);
+            }
         }
     }
 

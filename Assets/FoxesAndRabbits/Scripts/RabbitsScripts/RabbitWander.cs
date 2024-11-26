@@ -14,7 +14,7 @@ public class RabbitWander : ActionNode
 
     protected override void OnStart()
     {
-        //Debug.Log(context.agent);
+        //Gets wander sphere on rabbit and chooses a place to wander too
         SphereCollider wanderArea = context.agent.transform.Find("WanderCollider").GetComponent<SphereCollider>();
         maxVal = Vector2.one * wanderArea.radius;
         minVal = Vector2.one * -wanderArea.radius;
@@ -26,6 +26,7 @@ public class RabbitWander : ActionNode
 
     protected override State OnUpdate()
     {
+        //Tells rabbit to move to positon
         blackboard.moveToPosition.x = Random.Range(minVal.x, maxVal.y);
         blackboard.moveToPosition.z = Random.Range(minVal.x, maxVal.y);
         return State.Success;

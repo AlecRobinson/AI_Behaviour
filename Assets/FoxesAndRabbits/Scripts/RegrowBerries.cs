@@ -6,20 +6,22 @@ using TheKiwiCoder;
 public class RegrowBerries : MonoBehaviour
 {
     public bool isBerries = false;
-    public int berryCounter = 0;
+    public float countdownTime = 5f; // Set the duration of the timer in seconds.
+
 
     void Update()
     {
-        
-        if (berryCounter < 2000)
+        //Regrows the berries on the bush
+        if (countdownTime > 0)
         {
-            berryCounter++;
+            countdownTime -= Time.deltaTime; // Reduce the timer each frame.
         }
         else
         {
             isBerries = true;
         }
 
+        //Checks if it can display berries
         if (isBerries)
         {
             gameObject.transform.GetChild(5).gameObject.SetActive(true);

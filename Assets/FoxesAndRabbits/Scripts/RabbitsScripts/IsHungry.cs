@@ -12,6 +12,7 @@ public class IsHungry : ActionNode
     }
 
     protected override State OnUpdate() {
+        //Checks if rabbit is hungry
         if (blackboard.hungry == true)
         {
             return State.Success;

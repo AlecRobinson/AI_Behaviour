@@ -12,6 +12,7 @@ public class CanRepoduce : ActionNode
     }
 
     protected override State OnUpdate() {
+        //Checks if rabbit is ready to repoduce
         if (blackboard.repoduce == true)
         {
             return State.Success;

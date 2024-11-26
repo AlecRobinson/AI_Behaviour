@@ -9,7 +9,6 @@ public class RunFromFox : ActionNode
 {
     NavMeshAgent agent;
     public float bestDist;
-    public int closestFox;
 
     protected override void OnStart()
     {
@@ -23,15 +22,20 @@ public class RunFromFox : ActionNode
 
     protected override State OnUpdate()
     {
-        Vector3 normDir = (blackboard.closestFox.transform.position - agent.transform.position).normalized;
-        normDir = Quaternion.AngleAxis(20, Vector3.up) * normDir;  //Adds a small angle so not to get stuck in corners
-
-        agent.SetDestination(agent.transform.position - (normDir * 5));
-
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        //Runs away from fox
+        if(blackboard.closestFox != null)
         {
-            return State.Success;
+            Vector3 normDir = (blackboard.closestFox.transform.position - agent.transform.position).normalized;
+            normDir = Quaternion.AngleAxis(20, Vector3.up) * normDir;  //Adds a small angle so not to get stuck in corners
+
+            agent.SetDestination(agent.transform.position - (normDir * 5));
+
+            if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+            {
+                return State.Success;
+            }
+            return State.Running;
         }
-        return State.Running;
+        return State.Failure;
     }
 }

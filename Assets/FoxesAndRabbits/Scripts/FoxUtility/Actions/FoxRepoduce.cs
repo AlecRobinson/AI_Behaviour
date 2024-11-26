@@ -11,10 +11,13 @@ public class FoxRepoduce : UtilityAction
     {
         //Can always wander if its best option
         ActionName = "Repoduce";
-        if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 20)
+        spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
+        if (spawningScript.foxes.Count <= 6)
         {
-            spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
-            return true;
+            if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 20)
+            {
+                return true;
+            }
         }
         return false;
     }

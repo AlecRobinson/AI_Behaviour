@@ -20,12 +20,13 @@ public class Eat : ActionNode
 
     protected override State OnUpdate() {
 
+        //Finding all bushes
         GameObject[] targets = GameObject.FindGameObjectsWithTag("Bush");
         if (targets != null)
         {
             for (int i = 0; i < targets.Length; i++)
             {
-                //float dist = (float)Math.Sqrt(Math.Pow((targets[i].transform.position.x - context.agent.transform.position.x), 2) + Math.Pow((targets[i].transform.position.y - context.agent.transform.position.y), 2));
+                //Checking for closest bush
                 float dist = Vector3.Distance(agent.transform.position, targets[i].transform.position);
                 if (dist < bestDist)
                 {
@@ -44,7 +45,7 @@ public class Eat : ActionNode
             if(script.isBerries != false)
             {
                 script.isBerries = false;
-                script.berryCounter = 0;
+                script.countdownTime = 5;
 
                 blackboard.hungry = false;
                 blackboard.hungryCounter = 0;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using TheKiwiCoder;
+using UnityEditor.Experimental.GraphView;
 
 public class SpawningStart : MonoBehaviour
 {
@@ -20,54 +21,51 @@ public class SpawningStart : MonoBehaviour
     public List<GameObject> foxes = new List<GameObject>();
 
 
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void StartSpawning(int numFox, int numRabbit)
     {
-        Debug.Log("Spawning" + numRabbit + numFox);
+        Debug.Log("Spawning - Rabbits: " + numRabbit + " Foxes: " + numFox);
         spawningArea = spawningFloor.transform.localScale.x * 5;
+
         for (int i = 0; i < numRabbit; i++)
         {
             var rabbitPos = new Vector3(Random.Range(-spawningArea, spawningArea), 0, Random.Range(-spawningArea, spawningArea));
             GameObject currentRabbit = Instantiate(rabbitPrefab, rabbitPos, Quaternion.identity, rabbitParentCleaner.transform);
             currentRabbit.transform.name = rabbitNames[Random.Range(0, rabbitNames.Length)] + " " + i;         //Naming the rabbits with a name and random number to differeniate between other rabbits
-            int randNum = Random.Range(0, 2);
-            AssignGenes(currentRabbit, randNum);
             rabbits.Add(currentRabbit);
+            AssignGenes(currentRabbit);
         }
+
         for (int i = 0; i < numFox; i++)
         {
             var foxPos = new Vector3(Random.Range(-spawningArea, spawningArea), 0, Random.Range(-spawningArea, spawningArea));
-            GameObject foxRabbit = Instantiate(foxPrefab, foxPos, Quaternion.identity, foxParentCleaner.transform);
-            foxRabbit.transform.name = foxNames[Random.Range(0, foxNames.Length)] + " " + i;         //Naming the foxes with a name and random number to differeniate between other foxes
-            foxes.Add(foxRabbit);
+            GameObject currentFox = Instantiate(foxPrefab, foxPos, Quaternion.identity, foxParentCleaner.transform);
+            currentFox.transform.name = foxNames[Random.Range(0, foxNames.Length)] + " " + i;         //Naming the foxes with a name and random number to differeniate between other foxes
+            foxes.Add(currentFox);
         }
     }
 
-    public void AssignGenes(GameObject rabbit, int randNum)
+    public void AssignGenes(GameObject rabbit)
     {
-        if (randNum == 1)
+        var rabbitBlackboard = rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
+        int randNum = Random.Range(0, 20);
+        if (randNum % 2 == 0)
         {
-            rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender = "Male";
+            rabbitBlackboard.rabbitGender = "Male";
         }
         else
         {
-            rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender = "Female";
+            rabbitBlackboard.rabbitGender = "Female";
         }
-        
-        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitSpeed = Random.Range(3,8);
+        Debug.Log("Gender: " + rabbitBlackboard.rabbitGender);
 
-        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.hungryGene = Random.Range(10,20);
-        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.repoduceGene = Random.Range(20, 30);
-        rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.tiredGene = Random.Range(30, 50);
+        rabbitBlackboard.rabbitSpeed = Random.Range(3, 8);
+
+        rabbitBlackboard.hungryGene = Random.Range(5, 10);
+        rabbitBlackboard.repoduceGene = Random.Range(10, 15);
+        rabbitBlackboard.tiredGene = Random.Range(20, 30);
+
+        rabbitBlackboard.hungryCounter = 0;
+        rabbitBlackboard.repoduceCounter = 0;
+        rabbitBlackboard.tiredCounter = 0;
     }
 }

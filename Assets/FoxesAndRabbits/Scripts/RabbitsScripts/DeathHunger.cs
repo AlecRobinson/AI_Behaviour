@@ -12,6 +12,7 @@ public class DeathHunger : ActionNode
     public SpawningStart spawningScript;
 
     protected override void OnStart() {
+        //Finding the deathLog and spawningScript
         agent = context.gameObject.GetComponent<NavMeshAgent>();
         GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
         deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
@@ -22,10 +23,13 @@ public class DeathHunger : ActionNode
     }
 
     protected override State OnUpdate() {
+        //Checking if the rabbit is hungry
         if (blackboard.hungry == true)
         {
-            if(blackboard.hungryCounter > blackboard.hungryGene + 30)
+            //Checking if the rabbit is starving
+            if(blackboard.hungryCounter > blackboard.hungryGene + 15)
             {
+                //Killing rabbit and showing death on UI
                 deathLog.text = context.agent.name + " perished of hunger";
                 spawningScript.rabbits.Remove(agent.gameObject);
                 Destroy(context.agent.gameObject);
