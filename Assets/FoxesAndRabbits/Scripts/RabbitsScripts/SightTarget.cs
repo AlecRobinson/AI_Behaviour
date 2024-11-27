@@ -77,40 +77,6 @@ public class SightTarget : ActionNode
                     return State.Running;
                 }
             }
-
-
-            //for (int i = 0; i < targets.Length; i++)
-            //{
-            //    float dist = Vector3.Distance(agent.transform.position, targets[i].transform.position);
-            //    if (dist > lookDistance)
-            //    {
-            //        return State.Failure;
-            //    }
-            //    if (dist < bestDist)
-            //    {
-            //        bestDist = dist;
-            //        closestTag = i;
-            //        bestTarget = targets[i];
-            //    }
-            //}
-            //if (bestTarget != null)
-            //{
-
-            //    if (targetTag == "Fox")
-            //    {
-            //        blackboard.closestFox = bestTarget;
-            //        return State.Success;
-            //    }
-            //    else
-            //    {
-            //        agent.SetDestination(bestTarget.transform.position);
-            //        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
-            //        {
-            //            return State.Success;
-            //        }
-            //        return State.Running;
-            //    }
-            //}
         }
         return State.Failure;
     }

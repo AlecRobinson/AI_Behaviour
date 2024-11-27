@@ -31,6 +31,7 @@ public class FoxUtilityRunner : MonoBehaviour
         actions.Add(new Sleep());
         actions.Add(new Chase());
         actions.Add(new FoxRepoduce());
+        actions.Add(new HungerDeath());
     }
 
 

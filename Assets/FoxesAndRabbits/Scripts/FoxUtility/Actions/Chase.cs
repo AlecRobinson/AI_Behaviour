@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using TheKiwiCoder;
+using Unity.VisualScripting;
 using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
 
 //Action to make fox wander
 public class Chase : UtilityAction
@@ -41,6 +44,7 @@ public class Chase : UtilityAction
         Collider bestRabbit = FindBestRabbit(agent);
         if (bestRabbit != null)
         {
+            Debug.DrawLine(agent.transform.position, bestRabbit.transform.position, Color.blue, 2);
             agent.SetDestination(bestRabbit.transform.position);
             IsExecuting = true;
             Debug.Log("StartedChasing");

@@ -10,15 +10,19 @@ public class SpawningStart : MonoBehaviour
     public GameObject spawningFloor;
     public float spawningArea;
 
+    //Rabbit variables
     public GameObject rabbitPrefab;
     public GameObject rabbitParentCleaner;
     [SerializeField] public string[] rabbitNames;
     public List<GameObject> rabbits = new List<GameObject>();
 
+    //Fox variables
     public GameObject foxPrefab;
     public GameObject foxParentCleaner;
     [SerializeField] public string[] foxNames;
     public List<GameObject> foxes = new List<GameObject>();
+
+    public bool StartingGenesAssigned;
 
 
     public void StartSpawning(int numFox, int numRabbit)
@@ -32,7 +36,6 @@ public class SpawningStart : MonoBehaviour
             GameObject currentRabbit = Instantiate(rabbitPrefab, rabbitPos, Quaternion.identity, rabbitParentCleaner.transform);
             currentRabbit.transform.name = rabbitNames[Random.Range(0, rabbitNames.Length)] + " " + i;         //Naming the rabbits with a name and random number to differeniate between other rabbits
             rabbits.Add(currentRabbit);
-            AssignGenes(currentRabbit);
         }
 
         for (int i = 0; i < numFox; i++)
@@ -42,30 +45,7 @@ public class SpawningStart : MonoBehaviour
             currentFox.transform.name = foxNames[Random.Range(0, foxNames.Length)] + " " + i;         //Naming the foxes with a name and random number to differeniate between other foxes
             foxes.Add(currentFox);
         }
-    }
 
-    public void AssignGenes(GameObject rabbit)
-    {
-        var rabbitBlackboard = rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
-        int randNum = Random.Range(0, 20);
-        if (randNum % 2 == 0)
-        {
-            rabbitBlackboard.rabbitGender = "Male";
-        }
-        else
-        {
-            rabbitBlackboard.rabbitGender = "Female";
-        }
-        Debug.Log("Gender: " + rabbitBlackboard.rabbitGender);
-
-        rabbitBlackboard.rabbitSpeed = Random.Range(3, 8);
-
-        rabbitBlackboard.hungryGene = Random.Range(5, 10);
-        rabbitBlackboard.repoduceGene = Random.Range(10, 15);
-        rabbitBlackboard.tiredGene = Random.Range(20, 30);
-
-        rabbitBlackboard.hungryCounter = 0;
-        rabbitBlackboard.repoduceCounter = 0;
-        rabbitBlackboard.tiredCounter = 0;
+        StartingGenesAssigned = false;
     }
 }

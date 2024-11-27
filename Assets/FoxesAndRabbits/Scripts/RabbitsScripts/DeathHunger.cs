@@ -30,7 +30,7 @@ public class DeathHunger : ActionNode
             if(blackboard.hungryCounter > blackboard.hungryGene + 15)
             {
                 //Killing rabbit and showing death on UI
-                deathLog.text = context.agent.name + " perished of hunger";
+                deathLog.text = "Rabbit " + context.agent.name + " perished of hunger";
                 spawningScript.rabbits.Remove(agent.gameObject);
                 Destroy(context.agent.gameObject);
                 return State.Success;

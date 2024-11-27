@@ -29,8 +29,8 @@ public class Repoduce : ActionNode
         {
             foreach(var rabbit in rabbits)
             {
-                //if(blackboard.rabbitGender != rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender)
-                //{
+                if(blackboard.rabbitGender != rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender)   //Opposite gender rabbits to repoduce
+                {
                     otherRabbit = rabbit;
                     otherRabbit.gameObject.AddComponent<GeneratingGenes>();
                     var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
@@ -49,12 +49,13 @@ public class Repoduce : ActionNode
 
                     Debug.Log(context.agent + "Rabbit Baby!!!!");
                     return State.Success;
-                //}
+                }
             }
         }
         return State.Failure;
     }
 
+    //Assigning new genes to rabbit using mutation and inheritance of parents genes
     private void AssignNewGenes(GameObject rabbit)
     {
         var otherBlackboard = otherRabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
@@ -219,6 +220,7 @@ public class Repoduce : ActionNode
         }
     }
 
+    //Reseting all counters for new rabbit
     private void ResetingCouters(GameObject rabbit)
     {
         rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.hungryCounter = 0;

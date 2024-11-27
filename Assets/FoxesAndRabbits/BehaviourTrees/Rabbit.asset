@@ -84,7 +84,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 8b0983192c7332749826bb8474571d15
-  position: {x: -74.99993, y: -151.40294}
+  position: {x: -75.00002, y: -266.99997}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -103,7 +103,7 @@ MonoBehaviour:
     generatingGenes: 0
   description: 
   drawGizmos: 0
-  child: {fileID: -2745155649213523826}
+  child: {fileID: -293606804693587545}
 --- !u!114 &-7515239690511988526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141,6 +141,41 @@ MonoBehaviour:
   children:
   - {fileID: -5995256093753409563}
   - {fileID: 1924954994098880428}
+--- !u!114 &-7196396714013679136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f47ed8ed257573d439c1401233a4e152, type: 3}
+  m_Name: SetGenes
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 2026caa8b144efe429cfb0e336fcf392
+  position: {x: -225, y: -54.000046}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    closestFox: {fileID: 0}
+    rabbitGender: 
+    rabbitSpeed: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
+    hungry: 0
+    repoduce: 0
+    tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
+    atHole: 0
+    generatingGenes: 0
+  description: 
+  drawGizmos: 0
+  spawningScript: {fileID: 0}
 --- !u!114 &-5995256093753409563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,7 +379,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 2f265b7d82aa8f74fa9fefb9a062a5ba
-  position: {x: -195.00005, y: 169.74896}
+  position: {x: -224.9999, y: 151.48502}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -364,6 +399,43 @@ MonoBehaviour:
   description: 
   drawGizmos: 0
   deathLog: {fileID: 0}
+--- !u!114 &-293606804693587545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61431bba79d7d7843b82bf1de71703f5, type: 3}
+  m_Name: Sequencer
+  m_EditorClassIdentifier: 
+  state: 0
+  started: 0
+  guid: 5d9509abf76a86647b6b7b8eba294048
+  position: {x: -75.00002, y: -183.34999}
+  blackboard:
+    moveToPosition: {x: 0, y: 0, z: 0}
+    closestFox: {fileID: 0}
+    rabbitGender: 
+    rabbitSpeed: 0
+    hungryGene: 0
+    repoduceGene: 0
+    tiredGene: 0
+    hungry: 0
+    repoduce: 0
+    tired: 0
+    hungryCounter: 0
+    repoduceCounter: 0
+    tiredCounter: 0
+    atHole: 0
+    generatingGenes: 0
+  description: 
+  drawGizmos: 0
+  children:
+  - {fileID: -7196396714013679136}
+  - {fileID: -2745155649213523826}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,14 +478,16 @@ MonoBehaviour:
   - {fileID: 4565759083703643254}
   - {fileID: -5778470813172330479}
   - {fileID: 2477021709464979949}
+  - {fileID: -7196396714013679136}
+  - {fileID: -293606804693587545}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
     rabbitGender: Male
-    rabbitSpeed: 4
+    rabbitSpeed: 6
     hungryGene: 8
     repoduceGene: 12
-    tiredGene: 23
+    tiredGene: 29
     hungry: 0
     repoduce: 0
     tired: 0
@@ -542,7 +616,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ed9786e51781e5f4482b80dfb3a69557
-  position: {x: -16.285793, y: 170.1905}
+  position: {x: -74.99995, y: 151.00002}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
