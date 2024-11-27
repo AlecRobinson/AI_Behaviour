@@ -344,7 +344,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 2f265b7d82aa8f74fa9fefb9a062a5ba
-  position: {x: -195.36874, y: 168.31877}
+  position: {x: -195.00005, y: 169.74896}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -409,11 +409,11 @@ MonoBehaviour:
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
-    rabbitGender: Female
-    rabbitSpeed: 3
-    hungryGene: 7
-    repoduceGene: 10
-    tiredGene: 28
+    rabbitGender: Male
+    rabbitSpeed: 4
+    hungryGene: 8
+    repoduceGene: 12
+    tiredGene: 23
     hungry: 0
     repoduce: 0
     tired: 0
