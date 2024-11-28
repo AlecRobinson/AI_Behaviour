@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
+using Unity.VisualScripting;
+using UnityEngine.AI;
 
 public class MoveToPosition : ActionNode
 {
@@ -10,32 +12,55 @@ public class MoveToPosition : ActionNode
     public float acceleration = 40.0f;
     public float tolerance = 1.0f;
 
-    protected override void OnStart() {
-        //Setting speed to the rabbits speed
-        context.agent.speed = blackboard.rabbitSpeed;
+    private NavMeshAgent agent;
+    public int FOV = 60;
+    public int distanceOfDetection = 60;
 
-        context.agent.stoppingDistance = stoppingDistance;
-        context.agent.destination = blackboard.moveToPosition;
-        context.agent.updateRotation = updateRotation;
-        context.agent.acceleration = acceleration;
+    protected override void OnStart() {
+
+        agent = context.gameObject.GetComponent<NavMeshAgent>();
+        //Setting speed to the rabbits speed
+        agent.speed = blackboard.rabbitSpeed;
+
+        agent.stoppingDistance = stoppingDistance;
+        agent.destination = blackboard.moveToPosition;
+        agent.updateRotation = updateRotation;
+        agent.acceleration = acceleration;
     }
 
     protected override void OnStop() {
     }
 
     protected override State OnUpdate() {
-        if (context.agent.pathPending) {
+        if (agent.pathPending) {
             return State.Running;
         }
 
-        if (context.agent.remainingDistance < tolerance) {
+        if (agent.remainingDistance < tolerance) {
             return State.Success;
         }
 
-        if (context.agent.pathStatus == UnityEngine.AI.NavMeshPathStatus.PathInvalid) {
+        if (agent.pathStatus == UnityEngine.AI.NavMeshPathStatus.PathInvalid) {
             return State.Failure;
         }
 
+        //Showing rabbits vision cone
+        RaycastHit hit;
+        for (int i = 0; i < FOV; i++)
+        {
+            //Calculating angle of next ray
+            Quaternion rotation = Quaternion.AngleAxis((-FOV / 2 + 1 * i), Vector2.up);
+            Vector3 rayDir = rotation * agent.transform.forward;
+
+            //Draw ray to screen
+            Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+
+            if (Physics.Raycast(agent.transform.position, rayDir, out hit, distanceOfDetection))
+            {
+                //Draw hit ray to screen in other colour
+                Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
+            }
+        }
         return State.Running;
     }
 }

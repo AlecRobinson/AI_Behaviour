@@ -12,11 +12,13 @@ using UnityEngine.UIElements;
 public class Chase : UtilityAction
 {
     public int hungryGene = 5;
+    public SpawningStart spawningScript;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Only able to execute if it sees a rabbit
         ActionName = "Chase";
+        spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
         Collider[] rabbitsFound = agent.GetComponentInChildren<FoxSight>().rabbitsFound.ToArray();
         if (rabbitsFound.Length != 0)
         {
@@ -67,6 +69,7 @@ public class Chase : UtilityAction
                     agent.GetComponentInChildren<FoxSight>().rabbitsFound.Clear();
                     Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
                     agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear();
+                    GameObject.Instantiate(spawningScript.deathParticals, agent.transform.position, new Quaternion(0, 0, 0, 0));
                     UnityEngine.Object.Destroy(bestRabbit.gameObject);
                     agent.GetComponent<FoxUtilityRunner>().hungryness -= hungryGene;
                     Debug.Log("Fox Eaten");

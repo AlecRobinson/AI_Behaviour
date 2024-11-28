@@ -8,6 +8,7 @@ namespace TheKiwiCoder {
     public class Blackboard {
         public Vector3 moveToPosition;
         public GameObject closestFox;
+        public GameObject targetObject;
 
         //Genetics of rabbit
         public string rabbitGender;

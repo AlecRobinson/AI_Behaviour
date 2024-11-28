@@ -6,54 +6,40 @@ using UnityEngine.AI;
 
 public class Eat : ActionNode
 {
-    private NavMeshAgent agent;
-    public float bestDist = 100;
-    private GameObject closeBush;
-
     protected override void OnStart() {
-        agent = context.gameObject.GetComponent<NavMeshAgent>();
-        bestDist = 100;
+
     }
 
     protected override void OnStop() {
     }
 
-    protected override State OnUpdate() {
-
-        //Finding all bushes
-        GameObject[] targets = GameObject.FindGameObjectsWithTag("Bush");
-        if (targets != null)
+    protected override State OnUpdate()
+    {
+        //Getting the target bush
+        var bush = blackboard.targetObject;
+        if (bush != null)
         {
-            for (int i = 0; i < targets.Length; i++)
+            //Checking the bush has correct script
+            if (bush.TryGetComponent<RegrowBerries>(out RegrowBerries script))
             {
-                //Checking for closest bush
-                float dist = Vector3.Distance(agent.transform.position, targets[i].transform.position);
-                if (dist < bestDist)
+                //Checking if there are berries
+                if (script.isBerries != false)
                 {
-                    bestDist = dist;
-                    closeBush = targets[i];
+                    //Eating berries on bush
+                    script.isBerries = false;
+                    script.countdownTime = 5;
+
+                    blackboard.hungry = false;
+                    blackboard.hungryCounter = 0;
+
+                    Debug.Log(context.agent + "Eaten");
+                    return State.Success;
                 }
             }
+            Debug.Log("No berries on bush");
+            return State.Failure;
         }
-
-        if (closeBush == null)
-        {
-            Debug.Log("No bush found");
-        }
-        else if (closeBush.TryGetComponent<RegrowBerries>(out RegrowBerries script))
-        {
-            if(script.isBerries != false)
-            {
-                script.isBerries = false;
-                script.countdownTime = 5;
-
-                blackboard.hungry = false;
-                blackboard.hungryCounter = 0;
-
-                Debug.Log(context.agent + "Eaten");
-                return State.Success;
-            }
-        }
+        Debug.Log("No bush found");
         return State.Failure;
     }
 }

@@ -23,7 +23,8 @@ public class SpawningStart : MonoBehaviour
     public List<GameObject> foxes = new List<GameObject>();
 
     public bool StartingGenesAssigned;
-
+    public GameObject particals;
+    public GameObject deathParticals;
 
     public void StartSpawning(int numFox, int numRabbit)
     {

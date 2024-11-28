@@ -16,8 +16,6 @@ public class CheckLevels : ActionNode
         GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");
         deathLog = gameUIPanel.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
 
-        Debug.Log("Gender: " + blackboard.rabbitGender);
-
         //Checks if the values of the counters equal the genes and toggling the bools
         if (blackboard.hungryCounter >= blackboard.hungryGene)
         {

@@ -1,7 +1,9 @@
+using Palmmedia.ReportGenerator.Core;
 using System.Collections;
 using System.Collections.Generic;
 using TheKiwiCoder;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -11,6 +13,7 @@ public class UserInterface : MonoBehaviour
     public SpawningStart spawningStartScript;
     public Camera gameCamera;
     public GameObject defaultPos;
+    public bool GizmosOn = false;
 
     //MainMenu
     public GameObject menuUI;
@@ -82,12 +85,14 @@ public class UserInterface : MonoBehaviour
                 if (hit.transform.CompareTag("Fox"))
                 {
                     currentFox = hit.transform.gameObject.GetComponent<NavMeshAgent>();
+                    currentFox.GetComponent<AudioSource>().Play();
                     gameCamera.transform.position = hit.transform.GetChild(0).transform.position;
                     FoxUIInfo(currentFox);
                 }
                 if (hit.transform.CompareTag("Rabbit"))
                 {
                     currentRabbit = hit.transform.gameObject.GetComponent<NavMeshAgent>();
+                    currentRabbit.GetComponent<AudioSource>().Play();
                     gameCamera.transform.position = hit.transform.GetChild(0).transform.position;
                     RabbitUIInfo(currentRabbit);
                 }
@@ -173,5 +178,19 @@ public class UserInterface : MonoBehaviour
         GameUI.SetActive(true);
         gameCamera.transform.position = defaultPos.transform.position;
         gameCamera.transform.rotation = defaultPos.transform.rotation;
+    }
+
+    public void GizmoOffAndOn()
+    {
+        if (GizmosOn)
+        {
+            SceneView.lastActiveSceneView.drawGizmos = false;
+            GizmosOn = false;
+        }
+        else
+        {
+            SceneView.lastActiveSceneView.drawGizmos = true;
+            GizmosOn = true;
+        }
     }
 }

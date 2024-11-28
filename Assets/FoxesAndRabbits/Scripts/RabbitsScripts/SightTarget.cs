@@ -1,21 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
-using System;
 using UnityEngine.AI;
-using Unity.VisualScripting;
 
 public class SightTarget : ActionNode
 {
     private NavMeshAgent agent;
-    public string targetTag;
-    public int lookDistance;
 
     public float bestDist = 100;
     private GameObject bestTarget;
 
-    //Editable UI variables
+    //Editable behaviour tree variables
+    public string TargetTag;
     public int FOV = 60;
     public int distanceOfDetection = 60;
 
@@ -30,52 +25,58 @@ public class SightTarget : ActionNode
 
     protected override State OnUpdate()
     {
-        GameObject[] targets = GameObject.FindGameObjectsWithTag(targetTag);
-        if (targets != null)
+        //Fire raycast from rabbit in FOV cone
+        RaycastHit hit;
+        for (int i = 0; i < FOV; i++)
         {
-            RaycastHit hit;
-            for (int i = 0; i < FOV; i++)
+            //Calculating angle of next ray
+            Quaternion rotation = Quaternion.AngleAxis((-FOV / 2 + 1 * i), Vector2.up);
+            Vector3 rayDir = rotation * agent.transform.forward;
+            
+            //Draw ray to screen
+            Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+
+            if (Physics.Raycast(agent.transform.position, rayDir, out hit, distanceOfDetection))
             {
-                float currentAngle = -FOV / 2 + 1 * i;
-                Quaternion rotation = Quaternion.AngleAxis(currentAngle, Vector2.up);
-                Vector3 rayDirection = rotation * agent.transform.forward;
+                //Draw hit ray to screen in other colour
+                Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
 
-                Debug.DrawRay(agent.transform.position, rayDirection * 5, Color.yellow);
-
-                if (Physics.Raycast(agent.transform.position, rayDirection, out hit, distanceOfDetection))
+                //Calculate to distance to object hit
+                float dist = Vector3.Distance(agent.transform.position, hit.transform.position);
+                if (dist > distanceOfDetection)
                 {
-                    Debug.DrawRay(agent.transform.position, rayDirection * hit.distance, Color.red);
-
-
-                    float dist = Vector3.Distance(agent.transform.position, hit.transform.position);
-                    if (dist > lookDistance)
-                    {
-                        return State.Failure;
-                    }
-                    if (dist < bestDist)
+                    return State.Failure;
+                }
+                if (dist < bestDist)
+                {
+                    if(hit.transform.gameObject.tag == TargetTag)   //Checks if the object hit is the correct type of object
                     {
                         bestDist = dist;
                         bestTarget = hit.transform.gameObject;
                     }
                 }
             }
+        }
 
-            if (bestTarget != null)
-            { 
-                if (bestTarget.tag == "Fox")
+        //Using closest hit object
+        if (bestTarget != null)
+        {
+            //If object is a fox then set it as the closest visable fox
+            if (bestTarget.tag == "Fox")
+            {
+                blackboard.closestFox = bestTarget;
+                return State.Success;
+            }
+            else    //Move toward object and run until there
+            {
+                agent.SetDestination(bestTarget.transform.position);
+                blackboard.targetObject = bestTarget;
+                if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
                 {
-                    blackboard.closestFox = bestTarget;
+                    blackboard.targetObject = bestTarget;
                     return State.Success;
                 }
-                else
-                {
-                    agent.SetDestination(bestTarget.transform.position);
-                    if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
-                    {
-                        return State.Success;
-                    }
-                    return State.Running;
-                }
+                return State.Running;
             }
         }
         return State.Failure;

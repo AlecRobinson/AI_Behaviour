@@ -14,7 +14,6 @@ public class Repoduce : ActionNode
     protected override void OnStart()
     {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
-        agent.AddComponent<GeneratingGenes>();
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
     }
 
@@ -24,32 +23,36 @@ public class Repoduce : ActionNode
 
     protected override State OnUpdate()
     {
-        GameObject[] rabbits = GameObject.FindGameObjectsWithTag("Rabbit");
-        if(rabbits.Length != 0)
+        //Getting the closest rabbit which should be right next to this agent
+        var rabbit = blackboard.targetObject;
+        if (rabbit != null)
         {
-            foreach(var rabbit in rabbits)
+            if (blackboard.rabbitGender != rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender)   //Opposite gender rabbits to repoduce
             {
-                if(blackboard.rabbitGender != rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard.rabbitGender)   //Opposite gender rabbits to repoduce
-                {
-                    otherRabbit = rabbit;
-                    otherRabbit.gameObject.AddComponent<GeneratingGenes>();
-                    var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
-                    GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
-                    newRabbit.AddComponent<GeneratingGenes>();
-                    newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
-                    AssignNewGenes(newRabbit);
-                    ResetingCouters(newRabbit);
-                    spawningScript.rabbits.Add(newRabbit);
+                otherRabbit = rabbit;
+                agent.AddComponent<GeneratingGenes>();                  //Adding a deualt script to stop foxes from eating the rabbit while its making baby
+                otherRabbit.gameObject.AddComponent<GeneratingGenes>();     
+                var newRabbitPos = new Vector3(agent.transform.position.x + 1, 0, agent.transform.position.z + 1);
+                GameObject newRabbit = Instantiate(spawningScript.rabbitPrefab, newRabbitPos, Quaternion.identity, agent.transform.parent);
+                newRabbit.AddComponent<GeneratingGenes>();                  //Adding a deualt script to stop foxes from eating the rabbit while its getting born
+                newRabbit.transform.name = spawningScript.rabbitNames[Random.Range(0, spawningScript.rabbitNames.Length)] + " " + spawningScript.rabbits.Count;         //Naming the rabbits with a name and random number to differeniate between other rabbits
+                AssignNewGenes(newRabbit);
+                ResetingCouters(newRabbit);
+                spawningScript.rabbits.Add(newRabbit);      //Adding it to the list of all rabbits
+                
+                //Removing all the default scripts so foxes can eat again
+                Destroy(newRabbit.GetComponent<GeneratingGenes>());
+                Destroy(agent.GetComponent<GeneratingGenes>());
+                Destroy(otherRabbit.gameObject.GetComponent<GeneratingGenes>());
+                //Reseting counters
+                blackboard.repoduce = false;
+                blackboard.repoduceCounter = 0;
 
-                    Destroy(newRabbit.GetComponent<GeneratingGenes>());
-                    Destroy(agent.GetComponent<GeneratingGenes>());
-                    Destroy(otherRabbit.gameObject.GetComponent<GeneratingGenes>());
-                    blackboard.repoduce = false;
-                    blackboard.repoduceCounter = 0;
+                //Spawning particals
+                Instantiate(spawningScript.particals, newRabbit.transform.position, new Quaternion(0, 0, 0, 0));
 
-                    Debug.Log(context.agent + "Rabbit Baby!!!!");
-                    return State.Success;
-                }
+                Debug.Log(context.agent + "Rabbit Baby!!!!");
+                return State.Success;
             }
         }
         return State.Failure;

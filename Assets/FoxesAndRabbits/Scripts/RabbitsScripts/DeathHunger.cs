@@ -31,6 +31,7 @@ public class DeathHunger : ActionNode
             {
                 //Killing rabbit and showing death on UI
                 deathLog.text = "Rabbit " + context.agent.name + " perished of hunger";
+                Instantiate(spawningScript.deathParticals, agent.transform.position, new Quaternion(0,0,0,0));
                 spawningScript.rabbits.Remove(agent.gameObject);
                 Destroy(context.agent.gameObject);
                 return State.Success;

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TheKiwiCoder;
 
@@ -30,8 +28,10 @@ public class SetGenes : ActionNode
     //Assinging a rabbit its genes
     public void AssignGenes(GameObject rabbit)
     {
+        //Getting the blackboard of rabbit
         var rabbitBlackboard = rabbit.gameObject.GetComponent<BehaviourTreeRunner>().tree.blackboard;
         int randNum = Random.Range(0, 20);
+        //If even then male if odd then female
         if (randNum % 2 == 0)
         {
             rabbitBlackboard.rabbitGender = "Male";
@@ -42,12 +42,13 @@ public class SetGenes : ActionNode
         }
         Debug.Log("Gender: " + rabbitBlackboard.rabbitGender);
 
+        //Assigning random genes from range to stop large numbers
         rabbitBlackboard.rabbitSpeed = Random.Range(3, 8);
-
         rabbitBlackboard.hungryGene = Random.Range(5, 10);
         rabbitBlackboard.repoduceGene = Random.Range(10, 15);
         rabbitBlackboard.tiredGene = Random.Range(20, 30);
 
+        //Reseting counter
         rabbitBlackboard.hungryCounter = 0;
         rabbitBlackboard.repoduceCounter = 0;
         rabbitBlackboard.tiredCounter = 0;
