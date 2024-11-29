@@ -11,16 +11,16 @@ using UnityEngine.UIElements;
 //Action to make fox wander
 public class Chase : UtilityAction
 {
-    public int hungryGene = 5;
     public SpawningStart spawningScript;
+    private FoxSight foxSightScript;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Only able to execute if it sees a rabbit
         ActionName = "Chase";
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
-        Collider[] rabbitsFound = agent.GetComponentInChildren<FoxSight>().rabbitsFound.ToArray();
-        if (rabbitsFound.Length != 0)
+        foxSightScript = agent.GetComponentInChildren<FoxSight>();
+        if (foxSightScript.bestRabbit != null)
         {
             return true;
         }
@@ -31,8 +31,8 @@ public class Chase : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness + 6, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness - hungryGene, 2));
+        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
+        discontempment = Mathf.Pow(foxValues.tiredness + 6, 2) + Mathf.Pow(foxValues.hungryness - 15, 2);
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -43,11 +43,12 @@ public class Chase : UtilityAction
     public override void Run(NavMeshAgent agent)
     {
         //Finds closest rabbit and sets its destination path
-        Collider bestRabbit = FindBestRabbit(agent);
+        GameObject bestRabbit = foxSightScript.bestRabbit;
         if (bestRabbit != null)
         {
             Debug.DrawLine(agent.transform.position, bestRabbit.transform.position, Color.blue, 2);
             agent.SetDestination(bestRabbit.transform.position);
+            agent.speed = 6f;           //Making fox run faster to catch rabbit
             IsExecuting = true;
             Debug.Log("StartedChasing");
             agent.GetComponent<FoxUtilityRunner>().tiredness += 6;
@@ -57,49 +58,28 @@ public class Chase : UtilityAction
     {
         //While action is being run.
         //Finds closest rabbit and sets its destination path checks whether rabbit is close enough to eat
-        Collider bestRabbit = FindBestRabbit(agent);
+        GameObject bestRabbit = foxSightScript.bestRabbit;
         if (bestRabbit != null)
         {
+            agent.SetDestination(bestRabbit.transform.position);
             Collider[] rabbitsFound = agent.GetComponentInChildren<FoxEat>().rabbitsFound.ToArray();
             if (rabbitsFound.Length != 0)
             {
                 if (!bestRabbit.gameObject.transform.parent.TryGetComponent<GeneratingGenes>(out GeneratingGenes script))   //Checking if rabbit is still generating
                 {
-                    Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
-                    agent.GetComponentInChildren<FoxSight>().rabbitsFound.Clear();
-                    Debug.Log(agent.GetComponentInChildren<FoxSight>().rabbitsFound.Count);
                     agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear();
                     GameObject.Instantiate(spawningScript.deathParticals, agent.transform.position, new Quaternion(0, 0, 0, 0));
                     UnityEngine.Object.Destroy(bestRabbit.gameObject);
-                    agent.GetComponent<FoxUtilityRunner>().hungryness -= hungryGene;
+                    agent.GetComponent<FoxUtilityRunner>().hungryness -= 15;
+                    agent.speed = 3f;           //Making fox slow down after catching a rabbit
                     Debug.Log("Fox Eaten");
                     IsExecuting = false;
                 }
             }
         }
     }
-
-    public Collider FindBestRabbit(NavMeshAgent agent)
+    public override void Stop(NavMeshAgent agent)
     {
-        //Using the distance between found rabbits and fox, find closest rabbit to chase.
-        float bestDist = float.MaxValue;
-        Collider bestRabbit = null;
-        Collider[] rabbitsFound = agent.GetComponentInChildren<FoxSight>().rabbitsFound.ToArray();
-        if (rabbitsFound.Length != 0)
-        {
-            for (int i = 0; i < rabbitsFound.Length; i++)
-            {
-                if (rabbitsFound[i] != null)
-                {
-                    float dist = Vector3.Distance(agent.transform.position, rabbitsFound[i].transform.position);
-                    if (dist < bestDist)
-                    {
-                        bestDist = dist;
-                        bestRabbit = rabbitsFound[i];
-                    }
-                }
-            }
-        }
-        return bestRabbit;
+
     }
 }

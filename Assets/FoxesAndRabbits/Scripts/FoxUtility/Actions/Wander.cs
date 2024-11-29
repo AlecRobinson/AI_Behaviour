@@ -18,8 +18,8 @@ public class Wander : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness + 4, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness + 2, 2));
+        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
+        discontempment = (Mathf.Pow(foxValues.tiredness + 4, 2) + Mathf.Pow(foxValues.hungryness + 3, 2) + Mathf.Pow(foxValues.repoduce + 5, 2));
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -34,10 +34,9 @@ public class Wander : UtilityAction
         Vector3 minVal = agent.transform.position + Vector3.one * -30;
         agent.SetDestination(new Vector3(Random.Range(minVal.x, maxVal.z), 0, Random.Range(minVal.x, maxVal.z)));
         agent.GetComponent<FoxUtilityRunner>().tiredness += 4;
-        agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
+        agent.GetComponent<FoxUtilityRunner>().hungryness += 3;
+        agent.GetComponent<FoxUtilityRunner>().repoduce += 3;
         IsExecuting = true;
-        Debug.Log("StartedWandering");
-
     }
     public override void UpdateAction(NavMeshAgent agent)
     {
@@ -45,7 +44,10 @@ public class Wander : UtilityAction
         if (agent.remainingDistance < 0.1f)
         {
             IsExecuting = false;
-            Debug.Log("StoppedWandering");
         }
+    }
+    public override void Stop(NavMeshAgent agent)
+    {
+        
     }
 }

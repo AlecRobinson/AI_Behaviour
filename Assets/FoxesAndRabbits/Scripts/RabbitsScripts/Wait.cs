@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace TheKiwiCoder {
     public class Wait : ActionNode {
+        
         public float duration = 1;
         float startTime;
 
@@ -15,7 +17,8 @@ namespace TheKiwiCoder {
         }
 
         protected override State OnUpdate() {
-            if (Time.time - startTime > duration) {
+            if (Time.time - startTime > duration)
+                {
                 return State.Success;
             }
             return State.Running;

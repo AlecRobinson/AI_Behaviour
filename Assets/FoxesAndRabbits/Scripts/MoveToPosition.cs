@@ -13,12 +13,14 @@ public class MoveToPosition : ActionNode
     public float tolerance = 1.0f;
 
     private NavMeshAgent agent;
+    private UserInterface UIScript;
     public int FOV = 60;
     public int distanceOfDetection = 60;
 
     protected override void OnStart() {
 
         agent = context.gameObject.GetComponent<NavMeshAgent>();
+        UIScript = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<UserInterface>();
         //Setting speed to the rabbits speed
         agent.speed = blackboard.rabbitSpeed;
 
@@ -53,12 +55,26 @@ public class MoveToPosition : ActionNode
             Vector3 rayDir = rotation * agent.transform.forward;
 
             //Draw ray to screen
-            Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+            if (UIScript.RabbitWanderGizmosEnabled)
+            {
+                Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+            }
 
             if (Physics.Raycast(agent.transform.position, rayDir, out hit, distanceOfDetection))
             {
                 //Draw hit ray to screen in other colour
-                Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
+                if (UIScript.RabbitWanderGizmosEnabled)
+                {
+                    Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
+                }
+
+                if(hit.transform.gameObject.tag == "Fox")
+                {
+                    if (Vector3.Distance(agent.transform.position, hit.transform.position) < 5)
+                    {
+                        return State.Success;
+                    }
+                }
             }
         }
         return State.Running;

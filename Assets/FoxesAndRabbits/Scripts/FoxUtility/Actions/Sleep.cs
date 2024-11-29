@@ -20,8 +20,8 @@ public class Sleep : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness - 10, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness + 2, 2));
+        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
+        discontempment = (Mathf.Pow(foxValues.tiredness - 10, 2) + Mathf.Pow(foxValues.hungryness + 3, 2));
         if(discontempment < 0)
         {
             discontempment = 0;
@@ -32,6 +32,7 @@ public class Sleep : UtilityAction
     public override void Run(NavMeshAgent agent)
     {
         //Set values for after its slept
+        agent.SetDestination(agent.transform.position);
         Debug.Log("Start Sleeping");
         IsExecuting = true;
     
@@ -43,10 +44,14 @@ public class Sleep : UtilityAction
         if (sleepTimer <= 0)
         {
             agent.GetComponent<FoxUtilityRunner>().tiredness -= 10;
-            agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
+            agent.GetComponent<FoxUtilityRunner>().hungryness += 3;
             sleepTimer = sleepLength;
             IsExecuting = false;
             Debug.Log("Stop Sleeping");
         }
+    }
+    public override void Stop(NavMeshAgent agent)
+    {
+
     }
 }

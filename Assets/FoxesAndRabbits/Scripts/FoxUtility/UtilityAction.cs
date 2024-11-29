@@ -13,4 +13,5 @@ public abstract class UtilityAction
     public abstract float EvaluateDiscontempment(NavMeshAgent agent); //Finds the discontempment
     public abstract void Run(NavMeshAgent agent); //Starts action
     public abstract void UpdateAction(NavMeshAgent agent);    //Updates the action if it isnt complete
+    public abstract void Stop(NavMeshAgent agent);      //Runs to end the action before starting the next
 }

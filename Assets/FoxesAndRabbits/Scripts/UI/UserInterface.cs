@@ -13,7 +13,6 @@ public class UserInterface : MonoBehaviour
     public SpawningStart spawningStartScript;
     public Camera gameCamera;
     public GameObject defaultPos;
-    public bool GizmosOn = false;
 
     //MainMenu
     public GameObject menuUI;
@@ -42,6 +41,11 @@ public class UserInterface : MonoBehaviour
     public TextMeshProUGUI rabbitGenes;
     private NavMeshAgent currentRabbit;
 
+    //Gizmo Variables
+    public bool RabbitDetectionGizmosEnabled;
+    public bool RabbitWanderGizmosEnabled;
+    public bool FoxDetectionGizmosEnabled;
+    public bool FoxWanderGizmosEnabled;
 
     private void Start()
     {
@@ -180,17 +184,52 @@ public class UserInterface : MonoBehaviour
         gameCamera.transform.rotation = defaultPos.transform.rotation;
     }
 
-    public void GizmoOffAndOn()
+    //Switch case to work out what gizmos to turn on and off depending on UI user button clicks
+    public void GizmoOffAndOn(string actionGiz)
     {
-        if (GizmosOn)
+        switch (actionGiz)
         {
-            SceneView.lastActiveSceneView.drawGizmos = false;
-            GizmosOn = false;
-        }
-        else
-        {
-            SceneView.lastActiveSceneView.drawGizmos = true;
-            GizmosOn = true;
+            case "RabbitDetectionGizmosEnabled":
+                if (RabbitDetectionGizmosEnabled)
+                {
+                    RabbitDetectionGizmosEnabled = false;
+                }
+                else
+                {
+                    RabbitDetectionGizmosEnabled = true;
+                }
+                return;
+            case "RabbitWanderGizmosEnabled":
+                if (RabbitWanderGizmosEnabled)
+                {
+                    RabbitWanderGizmosEnabled = false;
+                }
+                else
+                {
+                    RabbitWanderGizmosEnabled = true;
+                }
+                return;
+            case "FoxDetectionGizmosEnabled":
+                if (FoxDetectionGizmosEnabled)
+                {
+                    FoxDetectionGizmosEnabled = false;
+                }
+                else
+                {
+                    FoxDetectionGizmosEnabled = true;
+                }
+                return;
+            case "FoxWanderGizmosEnabled":
+                if (FoxWanderGizmosEnabled)
+                {
+                    FoxWanderGizmosEnabled = false;
+                }
+                else
+                {
+                    FoxWanderGizmosEnabled = true;
+                }
+                return;
+            default: return;
         }
     }
 }

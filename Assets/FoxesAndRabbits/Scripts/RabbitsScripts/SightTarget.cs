@@ -5,6 +5,7 @@ using UnityEngine.AI;
 public class SightTarget : ActionNode
 {
     private NavMeshAgent agent;
+    private UserInterface UIScript;
 
     public float bestDist = 100;
     private GameObject bestTarget;
@@ -16,6 +17,7 @@ public class SightTarget : ActionNode
 
     protected override void OnStart() {
         agent = context.gameObject.GetComponent<NavMeshAgent>();
+        UIScript = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<UserInterface>();
         bestDist = 100;
         bestTarget = null;
     }
@@ -32,14 +34,20 @@ public class SightTarget : ActionNode
             //Calculating angle of next ray
             Quaternion rotation = Quaternion.AngleAxis((-FOV / 2 + 1 * i), Vector2.up);
             Vector3 rayDir = rotation * agent.transform.forward;
-            
+
             //Draw ray to screen
-            Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+            if (UIScript.RabbitDetectionGizmosEnabled)
+            {
+                Debug.DrawRay(agent.transform.position, rayDir * 5, Color.yellow);
+            }
 
             if (Physics.Raycast(agent.transform.position, rayDir, out hit, distanceOfDetection))
             {
                 //Draw hit ray to screen in other colour
-                Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
+                if (UIScript.RabbitDetectionGizmosEnabled)
+                {
+                    Debug.DrawRay(agent.transform.position, rayDir * hit.distance, Color.red);
+                }
 
                 //Calculate to distance to object hit
                 float dist = Vector3.Distance(agent.transform.position, hit.transform.position);

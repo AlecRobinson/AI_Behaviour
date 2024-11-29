@@ -41,4 +41,8 @@ public class HungerDeath : UtilityAction
     {
         
     }
+    public override void Stop(NavMeshAgent agent)
+    {
+
+    }
 }

@@ -2,20 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.WSA;
 
 public class FoxRepoduce : UtilityAction
 {
     public SpawningStart spawningScript;
+    private FoxEat foxCloseScript;
+    private GameObject foxDen;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Can always wander if its best option
         ActionName = "Repoduce";
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
+        foxCloseScript = agent.GetComponentInChildren<FoxEat>();
         if (spawningScript.foxes.Count <= 6)
         {
-            if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 20)
+            if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 40)
             {
+                foxDen = spawningScript.foxDen;
                 return true;
             }
         }
@@ -26,8 +31,8 @@ public class FoxRepoduce : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-
-        discontempment = (Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().tiredness + 5, 2) + Mathf.Pow(agent.GetComponent<FoxUtilityRunner>().hungryness + 2, 2));
+        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
+        discontempment = Mathf.Pow(foxValues.tiredness + 3, 2) + Mathf.Pow(foxValues.hungryness + 2, 2);
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -38,24 +43,35 @@ public class FoxRepoduce : UtilityAction
     public override void Run(NavMeshAgent agent)
     {
         //Finds closest fox and sets its destination path
-        Collider bestFox = FindBestFox(agent);
-        if (bestFox != null)
+        
+        if (foxDen != null)
         {
-            agent.SetDestination(bestFox.transform.position);
+            agent.SetDestination(foxDen.transform.position);
             IsExecuting = true;
             agent.GetComponent<FoxUtilityRunner>().tiredness += 5;
         }
     }
     public override void UpdateAction(NavMeshAgent agent)
     {
-        //Stop wandering when its arrived at destination
-        if (agent.remainingDistance < 0.1f)
+        agent.SetDestination(foxDen.transform.position);
+        //Stop when its arrived at destination
+        if (!agent.pathPending)
         {
-            CreateNewFox(agent);
-            agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
-            agent.GetComponent<FoxUtilityRunner>().repoduce = 0;
-            IsExecuting = false;
+            if (agent.remainingDistance < 0.1f)
+            {
+                if (foxCloseScript.foxFound != null)
+                {
+                    //CreateNewFox(agent);
+                    agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
+                    agent.GetComponent<FoxUtilityRunner>().repoduce = 0;
+                    IsExecuting = false;
+                }
+            }
         }
+    }
+    public override void Stop(NavMeshAgent agent)
+    {
+
     }
 
     public void CreateNewFox(NavMeshAgent agent)
@@ -66,29 +82,5 @@ public class FoxRepoduce : UtilityAction
         spawningScript.foxes.Add(newFox);
 
         Debug.Log(agent + "Baby!!!!");
-    }
-
-    public Collider FindBestFox(NavMeshAgent agent)
-    {
-        //Using the distance between found rabbits and fox, find closest rabbit to chase.
-        float bestDist = float.MaxValue;
-        Collider bestFox = null;
-        Collider[] foxFound = agent.GetComponentInChildren<FoxSight>().foxFound.ToArray();
-        if (foxFound.Length != 0)
-        {
-            for (int i = 0; i < foxFound.Length; i++)
-            {
-                if (foxFound[i] != null)
-                {
-                    float dist = Vector3.Distance(agent.transform.position, foxFound[i].transform.position);
-                    if (dist < bestDist)
-                    {
-                        bestDist = dist;
-                        bestFox = foxFound[i];
-                    }
-                }
-            }
-        }
-        return bestFox;
     }
 }

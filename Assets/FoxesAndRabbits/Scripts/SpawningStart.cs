@@ -15,14 +15,17 @@ public class SpawningStart : MonoBehaviour
     public GameObject rabbitParentCleaner;
     [SerializeField] public string[] rabbitNames;
     public List<GameObject> rabbits = new List<GameObject>();
+    public bool StartingGenesAssigned;
+
 
     //Fox variables
     public GameObject foxPrefab;
     public GameObject foxParentCleaner;
     [SerializeField] public string[] foxNames;
     public List<GameObject> foxes = new List<GameObject>();
+    public GameObject foxDen;
 
-    public bool StartingGenesAssigned;
+    //Particals
     public GameObject particals;
     public GameObject deathParticals;
 

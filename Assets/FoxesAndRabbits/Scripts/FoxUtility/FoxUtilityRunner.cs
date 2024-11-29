@@ -30,7 +30,7 @@ public class FoxUtilityRunner : MonoBehaviour
         actions.Add(new Wander());
         actions.Add(new Sleep());
         actions.Add(new Chase());
-        actions.Add(new FoxRepoduce());
+        //actions.Add(new FoxRepoduce());
         actions.Add(new HungerDeath());
     }
 
@@ -45,7 +45,7 @@ public class FoxUtilityRunner : MonoBehaviour
             ChooseAction();
         }
 
-        //Checking if and actions are currently being executed and updating them
+        //Checking if actions are currently being executed and updating them
         foreach (UtilityAction action in actions)
         {
             if (action.IsExecuting)
@@ -81,23 +81,13 @@ public class FoxUtilityRunner : MonoBehaviour
                 float discontempment = currentAction.EvaluateDiscontempment(agent);     //Calcualting if the current action is still the best one 
                 if (discontempment < lowestDiscontempment)
                 {
-                    lowestDiscontempment = discontempment;
-                    bestActionChoice = currentAction;
+                    return;
                 }
-                //else                            //If its not then stop action select new best action and start run that
-                //{
-                //    currentAction.IsExecuting = false;
-                //    currentAction = bestActionChoice;
-                //    bestActionChoice.Run(agent);
-                //}
+                currentAction.Stop(agent);
             }
-            else                        //If its not then stop action select new best action and start run that
-            {
-                currentAction.IsExecuting = false;
-                currentAction = bestActionChoice;
-                bestActionChoice.Run(agent);
-            }
+            currentAction = bestActionChoice;
             actionName = bestActionChoice.ActionName;   //Set action name for UI uses
+            bestActionChoice.Run(agent);
         }
     }
 }

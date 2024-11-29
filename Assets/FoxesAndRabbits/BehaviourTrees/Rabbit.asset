@@ -15,7 +15,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: 51e67b93a743610499f7a7d6da197ea3
-  position: {x: 490.4781, y: 451.01184}
+  position: {x: 482, y: 451}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -35,7 +35,7 @@ MonoBehaviour:
     generatingGenes: 0
   description: 
   drawGizmos: 0
-  duration: 1
+  duration: 0
 --- !u!114 &-8511932878615617923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,7 +219,7 @@ MonoBehaviour:
   bestDist: 100
   TargetTag: RabbitHole
   FOV: 60
-  distanceOfDetection: 60
+  distanceOfDetection: 20
 --- !u!114 &-5778470813172330479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
   bestDist: 100
   TargetTag: Rabbit
   FOV: 60
-  distanceOfDetection: 60
+  distanceOfDetection: 20
 --- !u!114 &-3973352465696676359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,7 +350,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: c8a8f95d510f2444fb78065a6a48fe97
-  position: {x: 181.86908, y: 446.20236}
+  position: {x: 182, y: 451}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -495,10 +495,10 @@ MonoBehaviour:
     closestFox: {fileID: 0}
     targetObject: {fileID: 0}
     rabbitGender: Female
-    rabbitSpeed: 7
+    rabbitSpeed: 3
     hungryGene: 9
-    repoduceGene: 12
-    tiredGene: 25
+    repoduceGene: 13
+    tiredGene: 20
     hungry: 0
     repoduce: 0
     tired: 0
@@ -731,7 +731,7 @@ MonoBehaviour:
   bestDist: 0
   TargetTag: Fox
   FOV: 60
-  distanceOfDetection: 60
+  distanceOfDetection: 20
 --- !u!114 &4565759083703643254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1032,6 +1032,8 @@ MonoBehaviour:
   updateRotation: 1
   acceleration: 40
   tolerance: 1
+  FOV: 60
+  distanceOfDetection: 20
 --- !u!114 &7558182690333058156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1107,7 +1109,7 @@ MonoBehaviour:
   bestDist: 0
   TargetTag: Bush
   FOV: 60
-  distanceOfDetection: 60
+  distanceOfDetection: 20
 --- !u!114 &8035258075999689130
 MonoBehaviour:
   m_ObjectHideFlags: 0
