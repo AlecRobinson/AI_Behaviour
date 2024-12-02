@@ -18,6 +18,8 @@ public class FoxUtilityRunner : MonoBehaviour
     public string actionName;
 
     //Foxes individual values
+    public float UIdiscontempment;
+
     public int tiredness = 10;
     public int hungryness = 10;
     public int repoduce = 20;
@@ -70,6 +72,7 @@ public class FoxUtilityRunner : MonoBehaviour
                 if (discontempment < lowestDiscontempment)
                 {
                     lowestDiscontempment = discontempment;
+                    UIdiscontempment = lowestDiscontempment;
                     bestActionChoice = action;
                 }
             }

@@ -137,7 +137,7 @@ public class UserInterface : MonoBehaviour
         foxAction.text = foxScript.actionName;
         foxName.text = foxScript.name;
         //foxGender.text = foxScript.gender;
-        foxGenes.text = "Hunger: " + foxScript.hungryness + "        Tiredness: " + foxScript.tiredness + "        Repoduction: " + foxScript.repoduce; 
+        foxGenes.text = "Hunger: " + foxScript.hungryness + "        Tiredness: " + foxScript.tiredness + "        Repoduction: " + foxScript.repoduce + "\n" + "Discontemt: " + foxScript.UIdiscontempment; 
     }
     public void RabbitUIInfo(NavMeshAgent agent)
     {

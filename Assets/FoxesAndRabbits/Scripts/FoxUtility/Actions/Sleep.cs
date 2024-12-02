@@ -43,7 +43,7 @@ public class Sleep : UtilityAction
         sleepTimer -= Time.deltaTime;
         if (sleepTimer <= 0)
         {
-            agent.GetComponent<FoxUtilityRunner>().tiredness -= 10;
+            agent.GetComponent<FoxUtilityRunner>().tiredness -= 10;               //Correct this its wrong
             agent.GetComponent<FoxUtilityRunner>().hungryness += 3;
             sleepTimer = sleepLength;
             IsExecuting = false;
