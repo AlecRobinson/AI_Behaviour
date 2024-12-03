@@ -6,11 +6,13 @@ using UnityEngine.AI;
 //Action to make fox wander
 public class Wander : UtilityAction
 {
+    private FoxUtilityRunner foxValues;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Can always wander if its best option
         ActionName = "Wander";
+        foxValues  = agent.GetComponent<FoxUtilityRunner>();
         return true;
     }
 
@@ -18,8 +20,8 @@ public class Wander : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
-        discontempment = (Mathf.Pow(foxValues.tiredness + 4, 2) + Mathf.Pow(foxValues.hungryness + 3, 2) + Mathf.Pow(foxValues.repoduce + 5, 2));
+
+        discontempment = (Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 1), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 1), 2)); //+ Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.repoduce + 1), 2));
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -33,9 +35,9 @@ public class Wander : UtilityAction
         Vector3 maxVal = agent.transform.position + (Vector3.one * 30);
         Vector3 minVal = agent.transform.position + Vector3.one * -30;
         agent.SetDestination(new Vector3(Random.Range(minVal.x, maxVal.z), 0, Random.Range(minVal.x, maxVal.z)));
-        agent.GetComponent<FoxUtilityRunner>().tiredness += 4;
-        agent.GetComponent<FoxUtilityRunner>().hungryness += 3;
-        agent.GetComponent<FoxUtilityRunner>().repoduce += 3;
+        foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, 1);
+        foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, 1);
+        foxValues.repoduce += foxValues.CheckIfValueBelowZeroUpdate(foxValues.repoduce, 1);
         IsExecuting = true;
     }
     public override void UpdateAction(NavMeshAgent agent)
@@ -48,6 +50,6 @@ public class Wander : UtilityAction
     }
     public override void Stop(NavMeshAgent agent)
     {
-        
+        IsExecuting = false;
     }
 }

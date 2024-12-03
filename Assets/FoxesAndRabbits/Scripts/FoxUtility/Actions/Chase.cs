@@ -13,11 +13,13 @@ public class Chase : UtilityAction
 {
     public SpawningStart spawningScript;
     private FoxSight foxSightScript;
+    private FoxUtilityRunner foxValues;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Only able to execute if it sees a rabbit
         ActionName = "Chase";
+        foxValues = agent.GetComponent<FoxUtilityRunner>();
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
         foxSightScript = agent.GetComponentInChildren<FoxSight>();
         if (foxSightScript.bestRabbit != null)
@@ -31,8 +33,7 @@ public class Chase : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
-        discontempment = Mathf.Pow(foxValues.tiredness + 6, 2) + Mathf.Pow(foxValues.hungryness - 15, 2);
+        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 6), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness - 15), 2);
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -51,7 +52,6 @@ public class Chase : UtilityAction
             agent.speed = 6f;           //Making fox run faster to catch rabbit
             IsExecuting = true;
             Debug.Log("StartedChasing");
-            agent.GetComponent<FoxUtilityRunner>().tiredness += 6;
         }
     }
     public override void UpdateAction(NavMeshAgent agent)
@@ -70,7 +70,8 @@ public class Chase : UtilityAction
                     agent.GetComponentInChildren<FoxEat>().rabbitsFound.Clear();
                     GameObject.Instantiate(spawningScript.deathParticals, agent.transform.position, new Quaternion(0, 0, 0, 0));
                     UnityEngine.Object.Destroy(bestRabbit.gameObject);
-                    agent.GetComponent<FoxUtilityRunner>().hungryness -= 15;
+                    foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, 6);
+                    foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, -15);
                     agent.speed = 3f;           //Making fox slow down after catching a rabbit
                     Debug.Log("Fox Eaten");
                     IsExecuting = false;
@@ -80,6 +81,6 @@ public class Chase : UtilityAction
     }
     public override void Stop(NavMeshAgent agent)
     {
-
+        IsExecuting = false;
     }
 }

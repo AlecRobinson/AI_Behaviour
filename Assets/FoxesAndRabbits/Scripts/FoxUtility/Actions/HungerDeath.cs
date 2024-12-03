@@ -12,7 +12,7 @@ public class HungerDeath : UtilityAction
 
     public override bool CanExecute(NavMeshAgent agent)
     {
-        if(agent.GetComponent<FoxUtilityRunner>().hungryness >= 50)
+        if(agent.GetComponent<FoxUtilityRunner>().hungryness >= 70)
         {
             ActionName = "Dead";
             GameObject gameUIPanel = GameObject.FindGameObjectWithTag("GameUIPanel");

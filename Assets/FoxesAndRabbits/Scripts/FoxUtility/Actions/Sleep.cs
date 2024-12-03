@@ -6,13 +6,15 @@ using UnityEngine.AI;
 //Action to make fox wander
 public class Sleep : UtilityAction
 {
-    public float sleepLength = 2;
+    public float sleepLength = 0.1f;
     public float sleepTimer;
+    private FoxUtilityRunner foxValues;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Can always sleep if its best option
         ActionName = "Sleep";
+        foxValues = agent.GetComponent<FoxUtilityRunner>();
         return true;
     }
 
@@ -20,8 +22,7 @@ public class Sleep : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
-        discontempment = (Mathf.Pow(foxValues.tiredness - 10, 2) + Mathf.Pow(foxValues.hungryness + 3, 2));
+        discontempment = (Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness - 5), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 5), 2));
         if(discontempment < 0)
         {
             discontempment = 0;
@@ -33,7 +34,6 @@ public class Sleep : UtilityAction
     {
         //Set values for after its slept
         agent.SetDestination(agent.transform.position);
-        Debug.Log("Start Sleeping");
         IsExecuting = true;
     
     }
@@ -43,15 +43,14 @@ public class Sleep : UtilityAction
         sleepTimer -= Time.deltaTime;
         if (sleepTimer <= 0)
         {
-            agent.GetComponent<FoxUtilityRunner>().tiredness -= 10;               //Correct this its wrong
-            agent.GetComponent<FoxUtilityRunner>().hungryness += 3;
+            foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, -5);
+            foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, 3);
             sleepTimer = sleepLength;
             IsExecuting = false;
-            Debug.Log("Stop Sleeping");
         }
     }
     public override void Stop(NavMeshAgent agent)
     {
-
+        IsExecuting = false;
     }
 }

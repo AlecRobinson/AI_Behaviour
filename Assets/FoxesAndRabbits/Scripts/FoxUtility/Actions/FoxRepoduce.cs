@@ -9,11 +9,13 @@ public class FoxRepoduce : UtilityAction
     public SpawningStart spawningScript;
     private FoxEat foxCloseScript;
     private GameObject foxDen;
+    private FoxUtilityRunner foxValues;
 
     public override bool CanExecute(NavMeshAgent agent)
     {
         //Can always wander if its best option
         ActionName = "Repoduce";
+        foxValues = agent.GetComponent<FoxUtilityRunner>();
         spawningScript = GameObject.FindWithTag("Floor").GetComponent<SpawningStart>();
         foxCloseScript = agent.GetComponentInChildren<FoxEat>();
         if (spawningScript.foxes.Count <= 6)
@@ -31,8 +33,7 @@ public class FoxRepoduce : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        FoxUtilityRunner foxValues = agent.GetComponent<FoxUtilityRunner>();
-        discontempment = Mathf.Pow(foxValues.tiredness + 3, 2) + Mathf.Pow(foxValues.hungryness + 2, 2);
+        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 3), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 2), 2);
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -48,7 +49,6 @@ public class FoxRepoduce : UtilityAction
         {
             agent.SetDestination(foxDen.transform.position);
             IsExecuting = true;
-            agent.GetComponent<FoxUtilityRunner>().tiredness += 5;
         }
     }
     public override void UpdateAction(NavMeshAgent agent)
@@ -62,8 +62,9 @@ public class FoxRepoduce : UtilityAction
                 if (foxCloseScript.foxFound != null)
                 {
                     //CreateNewFox(agent);
-                    agent.GetComponent<FoxUtilityRunner>().hungryness += 2;
-                    agent.GetComponent<FoxUtilityRunner>().repoduce = 0;
+                    foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, 3);
+                    foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, 2);
+                    foxValues.repoduce = 0;
                     IsExecuting = false;
                 }
             }
@@ -71,7 +72,7 @@ public class FoxRepoduce : UtilityAction
     }
     public override void Stop(NavMeshAgent agent)
     {
-
+        IsExecuting = false;
     }
 
     public void CreateNewFox(NavMeshAgent agent)

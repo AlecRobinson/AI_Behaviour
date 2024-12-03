@@ -9,7 +9,7 @@ public class FoxUtilityRunner : MonoBehaviour
 {
     private NavMeshAgent agent;
     //Stops AI from make decision every frame to reduce processing power.
-    public float decisionTime;
+    public float decisionTime = 1f;
     public float decisionTimer;
 
     //Action variables
@@ -77,6 +77,7 @@ public class FoxUtilityRunner : MonoBehaviour
                 }
             }
         }
+
         if (bestActionChoice != null)
         {
             if (currentAction.IsExecuting)          //Checking if the current action is still running 
@@ -92,5 +93,23 @@ public class FoxUtilityRunner : MonoBehaviour
             actionName = bestActionChoice.ActionName;   //Set action name for UI uses
             bestActionChoice.Run(agent);
         }
+    }
+
+    //Used by all actions discontempment to see if values are below zero. 
+    public int CheckIfValueBelowZeroDis(int value)
+    {
+        if(value < 0)
+        {
+            return 0;
+        }
+        return value;
+    }
+    public int CheckIfValueBelowZeroUpdate(int value, int addition)
+    {
+        if (value + addition < 0)
+        {
+            return 0;
+        }
+        return addition;
     }
 }
