@@ -22,7 +22,10 @@ public class Sleep : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        discontempment = (Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness - 5), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 5), 2));
+        discontempment = (Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness - 5), 2) 
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 3), 2) 
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.repoduce + 1), 2));
+
         if(discontempment < 0)
         {
             discontempment = 0;
@@ -45,6 +48,7 @@ public class Sleep : UtilityAction
         {
             foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, -5);
             foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, 3);
+            foxValues.repoduce += foxValues.CheckIfValueBelowZeroUpdate(foxValues.repoduce, 1);
             sleepTimer = sleepLength;
             IsExecuting = false;
         }

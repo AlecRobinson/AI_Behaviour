@@ -20,7 +20,7 @@ public class FoxRepoduce : UtilityAction
         foxCloseScript = agent.GetComponentInChildren<FoxEat>();
         if (spawningScript.foxes.Count <= 6)
         {
-            if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 40)
+            if (agent.GetComponent<FoxUtilityRunner>().repoduce >= 70)
             {
                 foxDen = spawningScript.foxDen;
                 return true;
@@ -33,7 +33,10 @@ public class FoxRepoduce : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 3), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 2), 2);
+        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 3), 2) 
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness + 2), 2) 
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.repoduce - foxValues.repoduce), 2);
+
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -61,7 +64,7 @@ public class FoxRepoduce : UtilityAction
             {
                 if (foxCloseScript.foxFound != null)
                 {
-                    //CreateNewFox(agent);
+                    CreateNewFox(agent);
                     foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, 3);
                     foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, 2);
                     foxValues.repoduce = 0;
@@ -81,6 +84,9 @@ public class FoxRepoduce : UtilityAction
         GameObject newFox = GameObject.Instantiate(spawningScript.foxPrefab, newFoxPos, Quaternion.identity, agent.transform.parent);
         newFox.transform.name = spawningScript.foxNames[Random.Range(0, spawningScript.foxNames.Length)] + " " + spawningScript.foxes.Count;         //Naming the foxes with a name and random number to differeniate between other foxes
         spawningScript.foxes.Add(newFox);
+
+        //Spawning particals
+        GameObject.Instantiate(spawningScript.particals, foxDen.transform.position + new Vector3(0,1,0), new Quaternion(0, 0, 0, 0));
 
         Debug.Log(agent + "Baby!!!!");
     }

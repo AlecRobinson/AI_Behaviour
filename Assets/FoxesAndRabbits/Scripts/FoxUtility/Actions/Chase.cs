@@ -33,7 +33,10 @@ public class Chase : UtilityAction
     {
         //Calculate discontempment with this actions values
         float discontempment = 0f;
-        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 6), 2) + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness - 15), 2);
+        discontempment = Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.tiredness + 6), 2)
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.hungryness - 15), 2)
+            + Mathf.Pow(foxValues.CheckIfValueBelowZeroDis(foxValues.repoduce + 1), 2);
+
         if (discontempment < 0)
         {
             discontempment = 0;
@@ -47,7 +50,7 @@ public class Chase : UtilityAction
         GameObject bestRabbit = foxSightScript.bestRabbit;
         if (bestRabbit != null)
         {
-            Debug.DrawLine(agent.transform.position, bestRabbit.transform.position, Color.blue, 2);
+            //Debug.DrawLine(agent.transform.position, bestRabbit.transform.position, Color.blue, 2);
             agent.SetDestination(bestRabbit.transform.position);
             agent.speed = 6f;           //Making fox run faster to catch rabbit
             IsExecuting = true;
@@ -72,6 +75,7 @@ public class Chase : UtilityAction
                     UnityEngine.Object.Destroy(bestRabbit.gameObject);
                     foxValues.tiredness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.tiredness, 6);
                     foxValues.hungryness += foxValues.CheckIfValueBelowZeroUpdate(foxValues.hungryness, -15);
+                    foxValues.repoduce += foxValues.CheckIfValueBelowZeroUpdate(foxValues.repoduce, 1);
                     agent.speed = 3f;           //Making fox slow down after catching a rabbit
                     Debug.Log("Fox Eaten");
                     IsExecuting = false;

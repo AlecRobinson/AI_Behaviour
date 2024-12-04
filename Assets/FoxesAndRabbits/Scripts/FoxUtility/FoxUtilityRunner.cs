@@ -19,10 +19,9 @@ public class FoxUtilityRunner : MonoBehaviour
 
     //Foxes individual values
     public float UIdiscontempment;
-
-    public int tiredness = 10;
-    public int hungryness = 10;
-    public int repoduce = 20;
+    public int tiredness;
+    public int hungryness;
+    public int repoduce;
 
     void Start()
     {
@@ -32,8 +31,13 @@ public class FoxUtilityRunner : MonoBehaviour
         actions.Add(new Wander());
         actions.Add(new Sleep());
         actions.Add(new Chase());
-        //actions.Add(new FoxRepoduce());
+        actions.Add(new FoxRepoduce());
         actions.Add(new HungerDeath());
+
+        //Randomising foxes starting values
+        tiredness = Random.Range(1, 11);
+        hungryness = Random.Range(1, 16);
+        repoduce = Random.Range(1, 21);
     }
 
 
@@ -83,15 +87,18 @@ public class FoxUtilityRunner : MonoBehaviour
             if (currentAction.IsExecuting)          //Checking if the current action is still running 
             {
                 float discontempment = currentAction.EvaluateDiscontempment(agent);     //Calcualting if the current action is still the best one 
-                if (discontempment < lowestDiscontempment)
+                if (discontempment <= lowestDiscontempment)
                 {
+                    //Debug.Log("No change" + currentAction.ActionName);
                     return;
                 }
                 currentAction.Stop(agent);
+                //Debug.Log("Stop" + currentAction.ActionName);
             }
             currentAction = bestActionChoice;
             actionName = bestActionChoice.ActionName;   //Set action name for UI uses
             bestActionChoice.Run(agent);
+            //Debug.Log("Restarted" + currentAction.ActionName);
         }
     }
 

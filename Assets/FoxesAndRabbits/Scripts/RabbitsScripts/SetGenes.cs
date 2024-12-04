@@ -14,13 +14,30 @@ public class SetGenes : ActionNode
 
     //Check if genes have been assigned if not assign them
     protected override State OnUpdate() {
-        if (spawningScript.StartingGenesAssigned == false) {
-            foreach (var rabbit in spawningScript.rabbits)
+        if (!spawningScript.AdditionalRabbits)
+        {
+            if (spawningScript.StartingGenesAssigned == false)
             {
-                AssignGenes(rabbit);
+                foreach (var rabbit in spawningScript.rabbits)
+                {
+                    AssignGenes(rabbit);
+                }
+                spawningScript.StartingGenesAssigned = true;
+                return State.Success;
             }
-            spawningScript.StartingGenesAssigned = true;
-            return State.Success;
+        }
+        else
+        {
+            if (spawningScript.StartingGenesAssigned == false)
+            {
+                foreach (var rabbit in spawningScript.AddRabbits)
+                {
+                    AssignGenes(rabbit);
+                }
+                spawningScript.StartingGenesAssigned = true;
+                spawningScript.AdditionalRabbits = false;
+                return State.Success;
+            }
         }
         return State.Success;
     }

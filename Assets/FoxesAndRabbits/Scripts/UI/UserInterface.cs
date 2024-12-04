@@ -232,4 +232,33 @@ public class UserInterface : MonoBehaviour
             default: return;
         }
     }
+
+    public void MoreRabbits()
+    {
+        spawningStartScript.SpawningAdditionalRabbits();
+    }
+    public void MoreFoxes()
+    {
+        spawningStartScript.SpawningAdditionalFoxes();
+    }
+
+    public void StopSimulation()
+    {
+        GameObject[] foxes = GameObject.FindGameObjectsWithTag("Fox");
+        foreach(GameObject fox in foxes)
+        {
+            spawningStartScript.foxes.Remove(fox);
+            GameObject.Destroy(fox);
+        }
+
+        GameObject[] rabbits = GameObject.FindGameObjectsWithTag("Rabbit");
+        foreach (GameObject rabbit in rabbits)
+        {
+            spawningStartScript.rabbits.Remove(rabbit);
+            GameObject.Destroy(rabbit);
+        }
+
+        GameUI.SetActive(false);
+        menuUI.SetActive(true);
+    }
 }
