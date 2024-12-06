@@ -2144,6 +2144,8 @@ MonoBehaviour:
   - Alan
   rabbits: []
   StartingGenesAssigned: 0
+  AddRabbits: []
+  AdditionalRabbits: 0
   foxPrefab: {fileID: 8125950699294381730, guid: d24aa842dc68b4d418935b5c04478737, type: 3}
   foxParentCleaner: {fileID: 1089628407}
   foxNames:
@@ -3194,7 +3196,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Rabbit Wander Gizmos
+  m_text: Fox Wander Gizmos
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6083,7 +6085,7 @@ GameObject:
   - component: {fileID: 1729609664}
   - component: {fileID: 1729609663}
   m_Layer: 5
-  m_Name: RabbitWanderGizmos (1)
+  m_Name: FoxWanderGizmos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6162,7 +6164,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: RabbitWanderGizmosEnabled
+          m_StringArgument: FoxWanderGizmosEnabled
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1729609664

@@ -494,11 +494,11 @@ MonoBehaviour:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
     targetObject: {fileID: 0}
-    rabbitGender: Female
-    rabbitSpeed: 3
+    rabbitGender: Male
+    rabbitSpeed: 6
     hungryGene: 9
-    repoduceGene: 13
-    tiredGene: 20
+    repoduceGene: 14
+    tiredGene: 21
     hungry: 0
     repoduce: 0
     tired: 0
@@ -708,7 +708,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: ce9a763fd4dfe274c967384c0ae77437
-  position: {x: -1337.36, y: 450.99988}
+  position: {x: -1325.9999, y: 447.99997}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
@@ -1086,7 +1086,7 @@ MonoBehaviour:
   state: 0
   started: 0
   guid: d1f16901d3e4c7f4ca6cb2be8c72e224
-  position: {x: -717.35986, y: 696.9999}
+  position: {x: -706.99994, y: 695.99994}
   blackboard:
     moveToPosition: {x: 0, y: 0, z: 0}
     closestFox: {fileID: 0}
